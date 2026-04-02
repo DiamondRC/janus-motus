@@ -1,0 +1,18 @@
+# Changes here will be overwritten by Copier
+_commit: 5.0.2
+_src_path: https://github.com/DiamondLightSource/python-copier-template.git
+author_email: richard.cunningham@diamond.ac.uk
+author_name: Richard Cunningham
+description: An interface to handle common RnD tasks related to Advanced Control models
+    on the PandA.
+distribution_name: janus-motus
+docker: true
+docker_debug: true
+docs_type: README
+git_platform: github.com
+github_org: DiamondRC
+package_name: janus_motus
+pypi: true
+repo_name: janus-motus
+strict_typing: true
+type_checker: pyright
