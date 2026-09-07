@@ -1,0 +1,23 @@
+name = "deltabot"
+panda_address = "bl99p-mo-panda-03"
+sample_rate_hz = 20000
+axes = ["x", "y", "z"]
+
+command_source = "PGEN.OUT"
+pgen_block = "PGEN"
+clock_block = "CLOCK1"
+
+[axis.x]
+dac = "FMC_ACQ427.OUT.VAL1"
+encoder = "INENC1.VAL"
+safe_amplitude = 500.0
+
+[axis.y]
+dac = "FMC_ACQ427.OUT.VAL2"
+encoder = "INENC2.VAL"
+safe_amplitude = 500.0
+
+[axis.z]
+dac = "FMC_ACQ427.OUT.VAL3"
+encoder = "INENC3.VAL"
+safe_amplitude = 500.0

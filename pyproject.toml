@@ -25,6 +25,10 @@ license.file = "LICENSE"
 readme = "README.md"
 requires-python = ">=3.11"
 
+[project.optional-dependencies]
+# Desktop GUI (janus-motus gui). The CLI and analysis need none of these.
+gui = ["pyside6", "pyqtgraph", "qasync"]
+
 [dependency-groups]
 dev = [
     "copier",
@@ -53,6 +57,7 @@ version_file = "src/janus_motus/_version.py"
 [tool.pyright]
 typeCheckingMode = "strict"
 reportMissingImports = false # Ignore missing stubs in imported modules
+reportMissingTypeStubs = false # h5py, pandablocks and friends ship no stubs
 
 [tool.pytest.ini_options]
 # Run pytest with all our checkers, and don't spam us with massive tracebacks on error
@@ -143,3 +148,7 @@ lint.select = [
 # See https://github.com/DiamondLightSource/python-copier-template/issues/154
 # Remove this line to forbid private member access in tests
 "tests/**/*" = ["SLF001"]
+
+[tool.ruff.lint.flake8-bugbear]
+# Typer expects Argument/Option calls in parameter defaults.
+extend-immutable-calls = ["typer.Argument", "typer.Option"]
