@@ -1,16 +1,14 @@
+"""
+The janus_motus desktop application.
+"""
+
 # pyright: reportUnknownMemberType=false, reportUnknownVariableType=false
 # pyright: reportUnknownArgumentType=false, reportMissingModuleSource=false
 # pyright: reportUntypedBaseClass=false, reportUntypedFunctionDecorator=false
-"""The janus_motus desktop application.
-
-A thin PySide6 + pyqtgraph front over the tested core: load a config, adjust the
-amplitude, see the excitation and its safety headroom live before arming, save
-the record, run a recon (async via qasync), and review a completed run's FRF.
-All computation is delegated to the core modules; this module is only widgets.
-"""
 
 from __future__ import annotations
 
+import asyncio
 import dataclasses
 
 import numpy as np
@@ -21,21 +19,32 @@ from qasync import QEventLoop, asyncSlot
 
 from janus_motus.config import ExperimentConfig
 from janus_motus.experiment import analyse_capture, run_recon
-from janus_motus.preview import BuiltExcitation, build_chirp, build_multisine
+from janus_motus.preview import (
+    BuiltExcitation,
+    build_chirp,
+    build_multisine,
+    write_preview,
+)
 
 
 def _with_fraction(config: ExperimentConfig, fraction: float) -> ExperimentConfig:
-    """A copy of the config with both excitations' amplitude fraction set."""
+    """
+    A copy of the config with both excitations' amplitude fraction set.
+    """
 
     return dataclasses.replace(
         config,
-        chirp=dataclasses.replace(config.chirp, amplitude_fraction=fraction),
-        multisine=dataclasses.replace(config.multisine, amplitude_fraction=fraction),
+        chirp=dataclasses.replace(config.require_chirp(), amplitude_fraction=fraction),
+        multisine=dataclasses.replace(
+            config.require_multisine(), amplitude_fraction=fraction
+        ),
     )
 
 
 class MainWindow(QtWidgets.QWidget):
-    """Config controls, a live excitation preview, and run/review actions."""
+    """
+    Config controls, a live excitation preview, and run/review actions.
+    """
 
     def __init__(self, config: ExperimentConfig):
         super().__init__()
@@ -49,7 +58,7 @@ class MainWindow(QtWidgets.QWidget):
         self.fraction = QtWidgets.QDoubleSpinBox()
         self.fraction.setRange(0.0, 1.0)
         self.fraction.setSingleStep(0.01)
-        self.fraction.setValue(config.multisine.amplitude_fraction)
+        self.fraction.setValue(config.require_multisine().amplitude_fraction)
         self.status = QtWidgets.QLabel("Loaded.")
 
         self.time_plot = pg.PlotWidget(title="command (counts) vs time")
@@ -109,6 +118,7 @@ class MainWindow(QtWidgets.QWidget):
         spectrum = np.abs(np.fft.rfft(w.samples))
         freqs = np.fft.rfftfreq(len(w.samples), 1.0 / built.sample_rate)
         self.spectrum_plot.plot(freqs[1:], spectrum[1:], pen=(80, 80, 200))
+
         if built.freqs.size:
             bins = np.round(built.freqs * len(w.samples) / built.sample_rate).astype(
                 int
@@ -123,12 +133,8 @@ class MainWindow(QtWidgets.QWidget):
         )
 
     def _save_record(self) -> None:
-        from janus_motus.preview import write_preview
-
         written = write_preview(_with_fraction(self._config, self.fraction.value()))
-        self.status.setText(
-            f"Saved {len(written)} files to {self._config.record_dir()}"
-        )
+        self.status.setText(f"Saved {len(written)} files to {written[-1].parent}")
 
     @asyncSlot()
     async def _run_recon(self) -> None:
@@ -142,6 +148,7 @@ class MainWindow(QtWidgets.QWidget):
 
         self.status.setText("Running recon...")
         config = _with_fraction(self._config, self.fraction.value())
+
         try:
             written = await run_recon(config)
         except Exception as exc:  # noqa: BLE001  (surface any failure to the user)
@@ -151,7 +158,9 @@ class MainWindow(QtWidgets.QWidget):
         self.status.setText(f"Recon complete: {len(written)} files written")
 
     def show_frf(self, axis: str, kind: str, h5_path: str) -> None:
-        """Plot a completed capture's FRF gain (review a finished run)."""
+        """
+        Plot a completed capture's FRF gain.
+        """
 
         response = analyse_capture(self._config, axis, kind, h5_path)
         self.spectrum_plot.clear()
@@ -163,15 +172,17 @@ class MainWindow(QtWidgets.QWidget):
 
 
 def build_window(config: ExperimentConfig) -> MainWindow:
-    """Construct the main window (no event loop) - the unit-test entry point."""
+    """
+    Construct the main window.
+    """
 
     return MainWindow(config)
 
 
 def launch(config_path: str) -> None:
-    """Run the desktop app for the given experiment config."""
-
-    import asyncio
+    """
+    Run the desktop app for the given experiment config.
+    """
 
     app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
     loop = QEventLoop(app)

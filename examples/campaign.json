@@ -1,0 +1,248 @@
+{
+  "name": "campaign",
+  "rig": "rig.toml",
+  "out_dir": "runs",
+  "ck3m": "ck3m.toml",
+  "capture_rate_hz": 40000,
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "baseline": "runs/profile/20261015-141040",
+  "reference_bands": [
+    "ref_low.json",
+    "ref_high.json"
+  ],
+  "segments": [
+    {
+      "name": "quiet_start",
+      "kind": "quiet",
+      "groups": [
+        [
+          "x"
+        ]
+      ],
+      "seconds": 30.0
+    },
+    {
+      "name": "ref_start",
+      "kind": "reference"
+    },
+    {
+      "name": "low",
+      "f_start": 5.0,
+      "f_end": 2000.0,
+      "period": 10.0,
+      "periods": 3,
+      "settle_periods": 1,
+      "amplitude_fraction": 0.8,
+      "levels": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "seed": 1000
+    },
+    {
+      "name": "high",
+      "f_start": 2000.0,
+      "f_end": 9550.0,
+      "period": 10.0,
+      "periods": 3,
+      "settle_periods": 1,
+      "amplitude_fraction": 0.8,
+      "envelope_counts": 2000.0,
+      "levels": [
+        0.5,
+        1.0
+      ],
+      "seed": 2000,
+      "realisations": 1
+    },
+    {
+      "name": "mimo",
+      "kind": "mimo",
+      "groups": [
+        [
+          "x",
+          "y",
+          "z"
+        ]
+      ],
+      "f_start": 5.0,
+      "f_end": 2000.0,
+      "period": 10.0,
+      "periods": 3,
+      "settle_periods": 1,
+      "amplitude_fraction": 0.8,
+      "levels": [
+        0.5,
+        1.0
+      ],
+      "records": 2,
+      "seed": 5000
+    },
+    {
+      "name": "ref_mid",
+      "kind": "reference"
+    },
+    {
+      "name": "positions",
+      "f_start": 5.0,
+      "f_end": 2000.0,
+      "period": 5.0,
+      "periods": 3,
+      "settle_periods": 1,
+      "amplitude_fraction": 0.8,
+      "levels": [
+        0.5
+      ],
+      "seed": 3000,
+      "offset_fractions": [
+        -1.0,
+        -0.6,
+        -0.2,
+        0.2,
+        0.6,
+        1.0
+      ]
+    },
+    {
+      "name": "noise",
+      "kind": "noise",
+      "groups": [
+        [
+          "x"
+        ],
+        [
+          "y"
+        ],
+        [
+          "z"
+        ],
+        [
+          "x",
+          "y",
+          "z"
+        ]
+      ],
+      "bands": [
+        [
+          5.0,
+          2000.0,
+          0.0
+        ],
+        [
+          5.0,
+          200.0,
+          0.0
+        ],
+        [
+          20.0,
+          5000.0,
+          -3.0
+        ]
+      ],
+      "records": 3,
+      "seconds": 20.0,
+      "amplitude_fraction": 0.5,
+      "seed": 6000
+    },
+    {
+      "name": "moves",
+      "kind": "moves",
+      "groups": [
+        [
+          "x"
+        ],
+        [
+          "y"
+        ],
+        [
+          "z"
+        ],
+        [
+          "x",
+          "y",
+          "z"
+        ]
+      ],
+      "records": 2,
+      "count": 20,
+      "target_fraction": 0.8,
+      "seed": 7000
+    },
+    {
+      "name": "sweep",
+      "kind": "sweep",
+      "groups": [
+        [
+          "x"
+        ],
+        [
+          "y"
+        ],
+        [
+          "z"
+        ]
+      ],
+      "sweep_period_s": 20.0,
+      "cycles": 2,
+      "sweep_fraction": 0.9,
+      "ride_fraction": 0.1,
+      "bands": [
+        [
+          5.0,
+          500.0,
+          0.0
+        ]
+      ],
+      "seed": 8000
+    },
+    {
+      "name": "closed_loop",
+      "kind": "closed_loop",
+      "drives": [
+        "drive.json",
+        "trapezoid_a.json"
+      ]
+    },
+    {
+      "name": "full_odd",
+      "f_start": 5.0,
+      "f_end": 9550.0,
+      "period": 10.0,
+      "periods": 3,
+      "settle_periods": 1,
+      "odd_group": 4,
+      "amplitude_fraction": 0.8,
+      "levels": [
+        1.0
+      ],
+      "seed": 4000
+    },
+    {
+      "name": "ref_end",
+      "kind": "reference"
+    },
+    {
+      "name": "quiet_end",
+      "kind": "quiet",
+      "groups": [
+        [
+          "x"
+        ]
+      ],
+      "seconds": 30.0
+    }
+  ],
+  "travel_runs": [
+    "runs/travel/20261016-124621",
+    "runs/travel_wide/20261016-130553",
+    "runs/travel_far/20261016-132016",
+    "runs/travel_corners/20261016-132533"
+  ],
+  "usable_fraction": 0.875,
+  "stop_margin_um": 40.0
+}

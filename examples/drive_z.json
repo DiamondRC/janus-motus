@@ -1,0 +1,22 @@
+{
+  "name": "drive_z",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "out_dir": "runs",
+  "axes": [
+    "z"
+  ],
+  "window": [
+    4.0,
+    10.0
+  ],
+  "trajectory": {
+    "duration": 10.0,
+    "zero_pad": 1.5,
+    "slope": 1.0,
+    "amplitude": 500000.0,
+    "smoothing": 0.06,
+    "invert": true,
+    "points": 140000
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "nn_moves_50",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "controller": "v13t-band200",
+  "out_dir": "runs",
+  "waypoints_um": {
+    "x": [0, 50, 0, -50, 0],
+    "y": [0, 50, 0, -50, 0],
+    "z": [0, 50, 0, -50, 0]
+  },
+  "velocity_um_s": 75.0,
+  "acceleration_um_s2": 300.0,
+  "dwell_s": 0.5,
+  "hold_s": 1.0,
+  "max_error_um": 5.0,
+  "max_output": 250,
+  "window_margin_um": 20.0
+}

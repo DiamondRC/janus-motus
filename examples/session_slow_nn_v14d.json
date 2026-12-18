@@ -1,0 +1,384 @@
+{
+ "name": "session_slow_nn_v14d",
+ "rig": "rig.toml",
+ "ck3m": "ck3m.toml",
+ "out_dir": "runs",
+ "controllers": [
+  "nn"
+ ],
+ "nn_controller": "v14d-e1",
+ "repeats": 3,
+ "noise_floor_s": 10,
+ "continue_on_trip": true,
+ "items": [
+  {
+   "name": "line_+x_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x"
+   ],
+   "shape": {
+    "shape": "line",
+    "direction": "+x",
+    "length_um": 600,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "line_-x_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x"
+   ],
+   "shape": {
+    "shape": "line",
+    "direction": "-x",
+    "length_um": 600,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "line_+y_25um_s",
+   "kind": "shape",
+   "axes": [
+    "y"
+   ],
+   "shape": {
+    "shape": "line",
+    "direction": "+y",
+    "length_um": 600,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "line_-y_25um_s",
+   "kind": "shape",
+   "axes": [
+    "y"
+   ],
+   "shape": {
+    "shape": "line",
+    "direction": "-y",
+    "length_um": 600,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "line_+z_25um_s",
+   "kind": "shape",
+   "axes": [
+    "z"
+   ],
+   "shape": {
+    "shape": "line",
+    "direction": "+z",
+    "length_um": 600,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "line_-z_25um_s",
+   "kind": "shape",
+   "axes": [
+    "z"
+   ],
+   "shape": {
+    "shape": "line",
+    "direction": "-z",
+    "length_um": 600,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "spiral_50_x_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x"
+   ],
+   "shape": {
+    "shape": "spiral",
+    "winds": 10,
+    "radius_um": 25,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "spiral_50_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y"
+   ],
+   "shape": {
+    "shape": "spiral",
+    "winds": 10,
+    "radius_um": 25,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "spiral_50_xz_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "z"
+   ],
+   "shape": {
+    "shape": "spiral",
+    "plane": "xz",
+    "winds": 10,
+    "radius_um": 25,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "spiral_200_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y"
+   ],
+   "shape": {
+    "shape": "spiral",
+    "winds": 2,
+    "radius_um": 100,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "cone_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "cone",
+    "winds": 5,
+    "base_radius_um": 100,
+    "top_radius_um": 25,
+    "height_um": 150,
+    "tilt_deg": 30,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "helix_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "cone",
+    "winds": 3,
+    "base_radius_um": 50,
+    "top_radius_um": 50,
+    "height_um": 100,
+    "tilt_deg": 0,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "disk_xz_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "z"
+   ],
+   "shape": {
+    "shape": "cone",
+    "plane": "xz",
+    "winds": 5,
+    "base_radius_um": 100,
+    "top_radius_um": 25,
+    "height_um": 0,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "drift_+x-z_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "z"
+   ],
+   "shape": {
+    "shape": "drift",
+    "plane": "xz",
+    "direction": "+x-z",
+    "length_um": 300,
+    "winds": 3,
+    "wave": 0.6,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "drift_-x+z_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "z"
+   ],
+   "shape": {
+    "shape": "drift",
+    "plane": "xz",
+    "direction": "-x+z",
+    "length_um": 300,
+    "winds": 3,
+    "wave": 0.6,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "arcs_+x-z_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "z"
+   ],
+   "shape": {
+    "shape": "arcs",
+    "plane": "xz",
+    "direction": "+x-z",
+    "arcs": 5,
+    "first_radius_um": 50,
+    "last_radius_um": 150,
+    "hop_hold_s": 0.1,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "arcs_-x+z_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "z"
+   ],
+   "shape": {
+    "shape": "arcs",
+    "plane": "xz",
+    "direction": "-x+z",
+    "arcs": 5,
+    "first_radius_um": 50,
+    "last_radius_um": 150,
+    "hop_hold_s": 0.1,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,345 @@
+{
+  "name": "session_quadrant",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "out_dir": "runs",
+  "controllers": [
+    "nn"
+  ],
+  "nn_controller": "v13t-band200",
+  "repeats": 3,
+  "noise_floor_s": 10,
+  "continue_on_trip": true,
+  "items": [
+    {
+      "name": "drift_+x-z_0.5mm_s",
+      "kind": "shape",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "controllers": [
+        "nn"
+      ],
+      "shape": {
+        "shape": "drift",
+        "plane": "xz",
+        "direction": "+x-z",
+        "timing": "constant",
+        "speed_um_s": 500,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 500,
+        "length_um": 1200,
+        "winds": 10,
+        "wave": 0.6
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "drift_+x-z_1.5mm_s",
+      "kind": "shape",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "controllers": [
+        "nn"
+      ],
+      "shape": {
+        "shape": "drift",
+        "plane": "xz",
+        "direction": "+x-z",
+        "timing": "constant",
+        "speed_um_s": 1500,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 500,
+        "length_um": 1200,
+        "winds": 10,
+        "wave": 0.6
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "drift_+x-z_3mm_s",
+      "kind": "shape",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "controllers": [
+        "nn"
+      ],
+      "shape": {
+        "shape": "drift",
+        "plane": "xz",
+        "direction": "+x-z",
+        "timing": "constant",
+        "speed_um_s": 3000,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 500,
+        "length_um": 1200,
+        "winds": 10,
+        "wave": 0.6
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "drift_-x+z_0.5mm_s",
+      "kind": "shape",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "controllers": [
+        "nn"
+      ],
+      "shape": {
+        "shape": "drift",
+        "plane": "xz",
+        "direction": "-x+z",
+        "timing": "constant",
+        "speed_um_s": 500,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 500,
+        "length_um": 1200,
+        "winds": 10,
+        "wave": 0.6
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "drift_-x+z_1.5mm_s",
+      "kind": "shape",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "controllers": [
+        "nn"
+      ],
+      "shape": {
+        "shape": "drift",
+        "plane": "xz",
+        "direction": "-x+z",
+        "timing": "constant",
+        "speed_um_s": 1500,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 500,
+        "length_um": 1200,
+        "winds": 10,
+        "wave": 0.6
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "drift_-x+z_3mm_s",
+      "kind": "shape",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "controllers": [
+        "nn"
+      ],
+      "shape": {
+        "shape": "drift",
+        "plane": "xz",
+        "direction": "-x+z",
+        "timing": "constant",
+        "speed_um_s": 3000,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 500,
+        "length_um": 1200,
+        "winds": 10,
+        "wave": 0.6
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "arcs_+x-z_0.5mm_s",
+      "kind": "shape",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "controllers": [
+        "nn"
+      ],
+      "shape": {
+        "shape": "arcs",
+        "plane": "xz",
+        "direction": "+x-z",
+        "timing": "constant",
+        "speed_um_s": 500,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 500,
+        "arcs": 10,
+        "first_radius_um": 50,
+        "last_radius_um": 250,
+        "hop_hold_s": 0.1
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "arcs_+x-z_1.5mm_s",
+      "kind": "shape",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "controllers": [
+        "nn"
+      ],
+      "shape": {
+        "shape": "arcs",
+        "plane": "xz",
+        "direction": "+x-z",
+        "timing": "constant",
+        "speed_um_s": 1500,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 500,
+        "arcs": 10,
+        "first_radius_um": 50,
+        "last_radius_um": 250,
+        "hop_hold_s": 0.1
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "arcs_+x-z_3mm_s",
+      "kind": "shape",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "controllers": [
+        "nn"
+      ],
+      "shape": {
+        "shape": "arcs",
+        "plane": "xz",
+        "direction": "+x-z",
+        "timing": "constant",
+        "speed_um_s": 3000,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 500,
+        "arcs": 10,
+        "first_radius_um": 50,
+        "last_radius_um": 250,
+        "hop_hold_s": 0.1
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "arcs_-x+z_0.5mm_s",
+      "kind": "shape",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "controllers": [
+        "nn"
+      ],
+      "shape": {
+        "shape": "arcs",
+        "plane": "xz",
+        "direction": "-x+z",
+        "timing": "constant",
+        "speed_um_s": 500,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 500,
+        "arcs": 10,
+        "first_radius_um": 50,
+        "last_radius_um": 250,
+        "hop_hold_s": 0.1
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "arcs_-x+z_1.5mm_s",
+      "kind": "shape",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "controllers": [
+        "nn"
+      ],
+      "shape": {
+        "shape": "arcs",
+        "plane": "xz",
+        "direction": "-x+z",
+        "timing": "constant",
+        "speed_um_s": 1500,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 500,
+        "arcs": 10,
+        "first_radius_um": 50,
+        "last_radius_um": 250,
+        "hop_hold_s": 0.1
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "arcs_-x+z_3mm_s",
+      "kind": "shape",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "controllers": [
+        "nn"
+      ],
+      "shape": {
+        "shape": "arcs",
+        "plane": "xz",
+        "direction": "-x+z",
+        "timing": "constant",
+        "speed_um_s": 3000,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 500,
+        "arcs": 10,
+        "first_radius_um": 50,
+        "last_radius_um": 250,
+        "hop_hold_s": 0.1
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    }
+  ]
+}

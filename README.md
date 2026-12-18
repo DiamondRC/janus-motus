@@ -1,37 +1,46 @@
-# janus_motus
+# janus-motus
 
-Open-loop excitation and system-identification tooling for a PandA-controlled
-motion stage.
+janus is a command-line tool for measuring, controlling and tuning a nanometre-precision motion stage driven by a [PandA](https://github.com/PandABlocks) FPGA box. It:
 
-It designs a safe excitation, shows and records exactly what will be driven, routes the PandA PGEN block straight into a chosen axis DAC to capture the true open-loop DAC-to-position response and estimates the frequency response.
+- **Measures the stage** in open loop: noise floors, travel limits and frequency responses across every axis.
+- **Builds models** from those measurements, for simulation and for training controllers.
+- **Runs controllers** on the stage (PID, neural network, LQR) under a safety watchdog, and compares them in repeatable sessions with reports, figures and animations.
+- **Tunes PID gains** by Bayesian optimisation, in simulation and then on the stage.
+- **Builds, flashes and checks** the FPGA images that carry the controllers, and manages the CK3M motion controller that passes commands to the amplifiers.
 
 ## Install
 
-```
-uv sync                      # core CLI + analysis
-uv sync --extra gui          # also the PySide6 desktop app
-```
-
-## CLI
+janus needs Linux, Python 3.11 or later and [uv](https://docs.astral.sh/uv/).
 
 ```
-python -m janus_motus preview examples/recon.json
-python -m janus_motus recon   examples/recon.json --dry-run
-python -m janus_motus recon   examples/recon.json
-python -m janus_motus gui
+uv sync                       # the command-line tool and development tools
+uv sync --extra tune          # also Bayesian-optimisation tuning (CPU PyTorch)
+uv sync --extra gui           # also the desktop app (needs system Qt libraries)
+uv run janus-motus --help
 ```
 
-- `preview` builds each axis's chirp and multisine and writes a record (preview SVGs, the exact waveform, a manifest) without touching hardware. Use it to confirm the excitation and its safety headroom before arming.
-- `recon --dry-run` is `preview` via the full recon path.
-- `recon` drives each configured axis open-loop, captures to HDF5, estimates the DAC-to-position FRF (Welch ETFE for the chirp, a period-averaged estimator for the multisine) and writes a report.
+A development container with every system dependency is included (`.devcontainer/`).
 
-## Configuration
+## Quick start
 
-- `rig.toml` sets the PandA configuration and the block names for the open-loop routing.
-- `recon.json` selects a simulus, which axes to excite, and the output directory.
-- `safe_amplitude` is the safety limit.
-- The PandA has two PGEN blocks, so axes are excited sequentially by re-muxing one PGEN per axis.
+```
+uv run janus-motus board check examples/rig.toml            # the rig against its image, offline
+uv run janus-motus preview examples/recon.json               # an excitation, rendered, no hardware
+uv run janus-motus session examples/session_lines.json --dry-run
+```
 
-## Output
+Most commands that drive the stage offer `--dry-run`, and the guides mark every command that moves it. Read [safety](docs/safety.md) before running them.
 
-Each run writes a self-contained record under `<out_dir>/<experiment>/`: a `manifest.json`, per-axis preview SVGs and waveforms, the capture HDF5 files, the FRF Bode plots and a `report.md`.
+## Documentation
+
+The full documentation is in [`docs/`](docs/README.md):
+
+- [Control primer](docs/control-primer.md) and [glossary](docs/glossary.md), for readers new to control engineering.
+- [Architecture](docs/architecture.md), [installation](docs/installation.md) and a [walkthrough](docs/walkthrough.md).
+- Guides to the [rig file](docs/rig.md), [config files](docs/configs.md), [the CK3M](docs/ck3m.md), [PandA images](docs/images.md), [capture](docs/capture.md), [plant models](docs/plant-models.md), [closed-loop runs](docs/closed-loop.md), [safety](docs/safety.md), [analysis](docs/analysis.md), [NN controllers](docs/nn-controllers.md) and [tuning](docs/tuning.md).
+- The [command-line reference](docs/cli.md), generated from the code.
+- [Development](docs/development.md): tests, checks and conventions.
+
+## Licence
+
+Apache License 2.0. See [LICENSE](LICENSE).

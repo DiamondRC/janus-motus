@@ -1,0 +1,53 @@
+{
+  "name": "session_accept",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "out_dir": "runs",
+  "controllers": ["servo", "pid_sim", "pid_hw", "nn"],
+  "pid_gains": {
+    "pid_sim": {
+      "_from": "tune sim runs/tune_servo/20261214-160714 (blend), its best",
+      "KP_I": 0.01660194993, "KV_I": 0.6687248349, "KI_I": 7.298588753e-05,
+      "KVFF_I": 0.6666418016, "KAFF_I": 17.04247379, "KPFF1_I": 0.000923126936
+    },
+    "pid_hw": {
+      "_from": "tune hw runs/tune_servo_hw/20261214-174040, trial 19",
+      "KP_I": 0.01593956351, "KV_I": 0.7080430388, "KI_I": 6.851553917e-05,
+      "KVFF_I": 0.6745598316, "KAFF_I": 16.54666233, "KPFF1_I": 0.0009350478649
+    }
+  },
+  "repeats": 3,
+  "noise_floor_s": 10,
+  "continue_on_trip": true,
+  "items": [
+    {"name": "drive", "drive": "drive.json"},
+    {"name": "trapezoid_a", "drive": "trapezoid_a.json"},
+    {"name": "hold", "kind": "hold", "hold_s": 5.0},
+    {
+      "name": "moves_10",
+      "kind": "moves",
+      "moves": {"waypoints_um": {"x": [0, 10, 0, -10, 0]}, "velocity_um_s": 50.0,
+                "acceleration_um_s2": 500.0, "dwell_s": 0.5, "hold_s": 0.5}
+    },
+    {
+      "name": "moves_50",
+      "kind": "moves",
+      "moves": {"waypoints_um": {"x": [0, 50, 0, -50, 0]}, "velocity_um_s": 75.0,
+                "acceleration_um_s2": 300.0, "dwell_s": 0.5, "hold_s": 0.5}
+    },
+    {
+      "name": "line_+x_1.5mm_s",
+      "kind": "shape",
+      "shape": {"shape": "line", "direction": "+x", "length_um": 600, "timing": "constant",
+                "speed_um_s": 1500, "max_accel_m_s2": 1.0, "lead_speed_um_s": 1500},
+      "guard": {"max_error_um": 20.0, "window_margin_um": 30.0}
+    },
+    {
+      "name": "line_-x_3mm_s",
+      "kind": "shape",
+      "shape": {"shape": "line", "direction": "-x", "length_um": 600, "timing": "constant",
+                "speed_um_s": 3000, "max_accel_m_s2": 1.0, "lead_speed_um_s": 1500},
+      "guard": {"max_error_um": 20.0, "window_margin_um": 30.0}
+    }
+  ]
+}

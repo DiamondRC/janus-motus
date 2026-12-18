@@ -1,0 +1,11 @@
+{
+  "name": "nn_drive_x",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "controller": "v13t-band200",
+  "out_dir": "runs",
+  "drive": "drive.json",
+  "max_error_um": 10.0,
+  "max_output": 900,
+  "window_margin_um": 30.0
+}

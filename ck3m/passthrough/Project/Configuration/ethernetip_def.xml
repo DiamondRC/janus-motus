@@ -1,0 +1,201 @@
+<powerPMAC>
+    <eds>
+        <file url="deltatau.com" modDate="02/13/2018" modTime="06:45AM" descText="NA" revision="1.0" createDate="06/01/2012" createTime="06:45AM"/>
+        <device vendCode="47" vendName="OMRON Corporation" prodName="NA" prodCode="NA" prodType="14" prodTypeStr="Programmable Logic Controller" majRev="1" minRev="1"/>
+    </eds>
+    <ethernetIP userMode="0" verbose="false" updateUSecs="100" enaOnStartup="false">
+        <interface vendorId="47" name="eth0" macId="00:00:00:00:00:00" ipAddress="NA" subnetMask="NA" gateway="NA" domainName="deltatau.com" hostName="PowerPMAC" serialnumber="NA"/>
+        <connPath0 valid="1" enaOnStartup="false" verbose="0">
+            <output0 assemNo="768" paramCount="0" size="0"/>
+            <explicit0 assemNo="770" paramCount="0" size="0"/>
+            <config0 assemNo="771" paramCount="0" size="0"/>
+            <input0 assemNo="769" paramCount="0" size="0"/>
+        </connPath0>
+        <connPath1 valid="1" enaOnStartup="false" verbose="0">
+            <output1 assemNo="772" paramCount="0" size="0"/>
+            <explicit1 assemNo="774" paramCount="0" size="0"/>
+            <config1 assemNo="775" paramCount="0" size="0"/>
+            <input1 assemNo="773" paramCount="0" size="0"/>
+        </connPath1>
+        <connPath2 valid="1" enaOnStartup="false" verbose="0">
+            <output2 assemNo="776" paramCount="0" size="0"/>
+            <explicit2 assemNo="778" paramCount="0" size="0"/>
+            <config2 assemNo="779" paramCount="0" size="0"/>
+            <input2 assemNo="777" paramCount="0" size="0"/>
+        </connPath2>
+        <connPath3 valid="1" enaOnStartup="false" verbose="0">
+            <output3 assemNo="780" paramCount="0" size="0"/>
+            <explicit3 assemNo="782" paramCount="0" size="0"/>
+            <config3 assemNo="783" paramCount="0" size="0"/>
+            <input3 assemNo="781" paramCount="0" size="0"/>
+        </connPath3>
+        <connPath4 valid="1" enaOnStartup="false" verbose="0">
+            <output4 assemNo="784" paramCount="0" size="0"/>
+            <explicit4 assemNo="786" paramCount="0" size="0"/>
+            <config4 assemNo="787" paramCount="0" size="0"/>
+            <input4 assemNo="785" paramCount="0" size="0"/>
+        </connPath4>
+        <connPath5 valid="1" enaOnStartup="false" verbose="0">
+            <output5 assemNo="788" paramCount="0" size="0"/>
+            <explicit5 assemNo="790" paramCount="0" size="0"/>
+            <config5 assemNo="791" paramCount="0" size="0"/>
+            <input5 assemNo="789" paramCount="0" size="0"/>
+        </connPath5>
+        <connPath6 valid="1" enaOnStartup="false" verbose="0">
+            <output6 assemNo="792" paramCount="0" size="0"/>
+            <explicit6 assemNo="794" paramCount="0" size="0"/>
+            <config6 assemNo="795" paramCount="0" size="0"/>
+            <input6 assemNo="793" paramCount="0" size="0"/>
+        </connPath6>
+        <connPath7 valid="1" enaOnStartup="false" verbose="0">
+            <output7 assemNo="796" paramCount="0" size="0"/>
+            <explicit7 assemNo="798" paramCount="0" size="0"/>
+            <config7 assemNo="799" paramCount="0" size="0"/>
+            <input7 assemNo="797" paramCount="0" size="0"/>
+        </connPath7>
+        <connPath8 valid="1" enaOnStartup="false" verbose="0">
+            <output8 assemNo="800" paramCount="0" size="0"/>
+            <explicit8 assemNo="802" paramCount="0" size="0"/>
+            <config8 assemNo="803" paramCount="0" size="0"/>
+            <input8 assemNo="801" paramCount="0" size="0"/>
+        </connPath8>
+        <connPath9 valid="1" enaOnStartup="false" verbose="0">
+            <output9 assemNo="804" paramCount="0" size="0"/>
+            <explicit9 assemNo="806" paramCount="0" size="0"/>
+            <config9 assemNo="807" paramCount="0" size="0"/>
+            <input9 assemNo="805" paramCount="0" size="0"/>
+        </connPath9>
+        <connPath10 valid="1" enaOnStartup="false" verbose="0">
+            <output10 assemNo="808" paramCount="0" size="0"/>
+            <explicit10 assemNo="810" paramCount="0" size="0"/>
+            <config10 assemNo="811" paramCount="0" size="0"/>
+            <input10 assemNo="809" paramCount="0" size="0"/>
+        </connPath10>
+        <connPath11 valid="1" enaOnStartup="false" verbose="0">
+            <output11 assemNo="812" paramCount="0" size="0"/>
+            <explicit11 assemNo="814" paramCount="0" size="0"/>
+            <config11 assemNo="815" paramCount="0" size="0"/>
+            <input11 assemNo="813" paramCount="0" size="0"/>
+        </connPath11>
+        <connPath12 valid="1" enaOnStartup="false" verbose="0">
+            <output12 assemNo="816" paramCount="0" size="0"/>
+            <explicit12 assemNo="818" paramCount="0" size="0"/>
+            <config12 assemNo="819" paramCount="0" size="0"/>
+            <input12 assemNo="817" paramCount="0" size="0"/>
+        </connPath12>
+        <connPath13 valid="1" enaOnStartup="false" verbose="0">
+            <output13 assemNo="820" paramCount="0" size="0"/>
+            <explicit13 assemNo="822" paramCount="0" size="0"/>
+            <config13 assemNo="823" paramCount="0" size="0"/>
+            <input13 assemNo="821" paramCount="0" size="0"/>
+        </connPath13>
+        <connPath14 valid="1" enaOnStartup="false" verbose="0">
+            <output14 assemNo="824" paramCount="0" size="0"/>
+            <explicit14 assemNo="826" paramCount="0" size="0"/>
+            <config14 assemNo="827" paramCount="0" size="0"/>
+            <input14 assemNo="825" paramCount="0" size="0"/>
+        </connPath14>
+        <connPath15 valid="1" enaOnStartup="false" verbose="0">
+            <output15 assemNo="828" paramCount="0" size="0"/>
+            <explicit15 assemNo="830" paramCount="0" size="0"/>
+            <config15 assemNo="831" paramCount="0" size="0"/>
+            <input15 assemNo="829" paramCount="0" size="0"/>
+        </connPath15>
+        <connPath16 valid="1" enaOnStartup="false" verbose="0">
+            <output16 assemNo="832" paramCount="0" size="0"/>
+            <explicit16 assemNo="834" paramCount="0" size="0"/>
+            <config16 assemNo="835" paramCount="0" size="0"/>
+            <input16 assemNo="833" paramCount="0" size="0"/>
+        </connPath16>
+        <connPath17 valid="1" enaOnStartup="false" verbose="0">
+            <output17 assemNo="836" paramCount="0" size="0"/>
+            <explicit17 assemNo="838" paramCount="0" size="0"/>
+            <config17 assemNo="839" paramCount="0" size="0"/>
+            <input17 assemNo="837" paramCount="0" size="0"/>
+        </connPath17>
+        <connPath18 valid="1" enaOnStartup="false" verbose="0">
+            <output18 assemNo="840" paramCount="0" size="0"/>
+            <explicit18 assemNo="842" paramCount="0" size="0"/>
+            <config18 assemNo="843" paramCount="0" size="0"/>
+            <input18 assemNo="841" paramCount="0" size="0"/>
+        </connPath18>
+        <connPath19 valid="1" enaOnStartup="false" verbose="0">
+            <output19 assemNo="844" paramCount="0" size="0"/>
+            <explicit19 assemNo="846" paramCount="0" size="0"/>
+            <config19 assemNo="847" paramCount="0" size="0"/>
+            <input19 assemNo="845" paramCount="0" size="0"/>
+        </connPath19>
+        <connPath20 valid="1" enaOnStartup="false" verbose="0">
+            <output20 assemNo="848" paramCount="0" size="0"/>
+            <explicit20 assemNo="850" paramCount="0" size="0"/>
+            <config20 assemNo="851" paramCount="0" size="0"/>
+            <input20 assemNo="849" paramCount="0" size="0"/>
+        </connPath20>
+        <connPath21 valid="1" enaOnStartup="false" verbose="0">
+            <output21 assemNo="852" paramCount="0" size="0"/>
+            <explicit21 assemNo="854" paramCount="0" size="0"/>
+            <config21 assemNo="855" paramCount="0" size="0"/>
+            <input21 assemNo="853" paramCount="0" size="0"/>
+        </connPath21>
+        <connPath22 valid="1" enaOnStartup="false" verbose="0">
+            <output22 assemNo="856" paramCount="0" size="0"/>
+            <explicit22 assemNo="858" paramCount="0" size="0"/>
+            <config22 assemNo="859" paramCount="0" size="0"/>
+            <input22 assemNo="857" paramCount="0" size="0"/>
+        </connPath22>
+        <connPath23 valid="1" enaOnStartup="false" verbose="0">
+            <output23 assemNo="860" paramCount="0" size="0"/>
+            <explicit23 assemNo="862" paramCount="0" size="0"/>
+            <config23 assemNo="863" paramCount="0" size="0"/>
+            <input23 assemNo="861" paramCount="0" size="0"/>
+        </connPath23>
+        <connPath24 valid="1" enaOnStartup="false" verbose="0">
+            <output24 assemNo="864" paramCount="0" size="0"/>
+            <explicit24 assemNo="866" paramCount="0" size="0"/>
+            <config24 assemNo="867" paramCount="0" size="0"/>
+            <input24 assemNo="865" paramCount="0" size="0"/>
+        </connPath24>
+        <connPath25 valid="1" enaOnStartup="false" verbose="0">
+            <output25 assemNo="868" paramCount="0" size="0"/>
+            <explicit25 assemNo="870" paramCount="0" size="0"/>
+            <config25 assemNo="871" paramCount="0" size="0"/>
+            <input25 assemNo="869" paramCount="0" size="0"/>
+        </connPath25>
+        <connPath26 valid="1" enaOnStartup="false" verbose="0">
+            <output26 assemNo="872" paramCount="0" size="0"/>
+            <explicit26 assemNo="874" paramCount="0" size="0"/>
+            <config26 assemNo="875" paramCount="0" size="0"/>
+            <input26 assemNo="873" paramCount="0" size="0"/>
+        </connPath26>
+        <connPath27 valid="1" enaOnStartup="false" verbose="0">
+            <output27 assemNo="876" paramCount="0" size="0"/>
+            <explicit27 assemNo="878" paramCount="0" size="0"/>
+            <config27 assemNo="879" paramCount="0" size="0"/>
+            <input27 assemNo="877" paramCount="0" size="0"/>
+        </connPath27>
+        <connPath28 valid="1" enaOnStartup="false" verbose="0">
+            <output28 assemNo="880" paramCount="0" size="0"/>
+            <explicit28 assemNo="882" paramCount="0" size="0"/>
+            <config28 assemNo="883" paramCount="0" size="0"/>
+            <input28 assemNo="881" paramCount="0" size="0"/>
+        </connPath28>
+        <connPath29 valid="1" enaOnStartup="false" verbose="0">
+            <output29 assemNo="884" paramCount="0" size="0"/>
+            <explicit29 assemNo="886" paramCount="0" size="0"/>
+            <config29 assemNo="887" paramCount="0" size="0"/>
+            <input29 assemNo="885" paramCount="0" size="0"/>
+        </connPath29>
+        <connPath30 valid="1" enaOnStartup="false" verbose="0">
+            <output30 assemNo="888" paramCount="0" size="0"/>
+            <explicit30 assemNo="890" paramCount="0" size="0"/>
+            <config30 assemNo="891" paramCount="0" size="0"/>
+            <input30 assemNo="889" paramCount="0" size="0"/>
+        </connPath30>
+        <connPath31 valid="1" enaOnStartup="false" verbose="0">
+            <output31 assemNo="892" paramCount="0" size="0"/>
+            <explicit31 assemNo="894" paramCount="0" size="0"/>
+            <config31 assemNo="895" paramCount="0" size="0"/>
+            <input31 assemNo="893" paramCount="0" size="0"/>
+        </connPath31>
+    </ethernetIP>
+</powerPMAC>

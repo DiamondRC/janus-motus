@@ -1,0 +1,71 @@
+# What "locked" means: every element the pass-through project sets, and the
+# value the CK3M must report for it after loading the project (and after a
+# power cycle). `janus-motus ck3m verify` reads each one and compares:
+# numbers within 'tolerance' (default exact), text (addresses) ignoring case,
+# 'not' meaning anything but that value.
+
+[elements]
+"Gate3[0].PhaseFreq" = { value = 20000, tolerance = 1.0 }
+"Gate3[0].ServoClockDiv" = 0
+"Sys.ServoPeriod" = { value = 0.05, tolerance = 1e-5 }
+"Sys.RtIntPeriod" = 1
+"CK3WECS[1].SerialEncCtrl" = "$1300000B"
+
+# Motor 1: the pass-through on axis x, off at power-on
+"UserAlgo.ServoCtrlAddr[1]" = { not = "$0" }
+"Motor[1].Ctrl" = "UserAlgo.ServoCtrlAddr[1]"
+"Motor[1].Servo.Kp" = 1
+"Motor[1].Servo.Kvfb" = 0
+"Motor[1].Servo.Ki" = 0
+"Motor[1].Servo.Kvff" = 0
+"Motor[1].MaxDac" = 3932
+"Motor[1].DacBias" = -8.5
+"Motor[1].PosSf" = 1
+"Motor[1].pEnc" = "EncTable[1].a"
+"Motor[1].PowerOnMode" = 0
+"Motor[1].FatalFeLimit" = 0
+"EncTable[1].pEnc" = "CK3WECS[1].Chan[0].SerialEncDataA.a"
+"EncTable[1].ScaleFactor" = 1
+# Bit $400 toggles read to read (hardware status, 2026-12-07): ignored.
+"CK3WECS[1].Chan[0].SerialEncCmd" = { value = "$2110A0", ignore_bits = "$400" }
+"CK3WECS[1].Chan[0].SerialEncEna" = 1
+
+# Motor 2: the pass-through on axis y, off at power-on
+"UserAlgo.ServoCtrlAddr[2]" = { not = "$0" }
+# Every slot holds user_p_ctrl's address, so gpascii names the first.
+"Motor[2].Ctrl" = "UserAlgo.ServoCtrlAddr[1]"
+"Motor[2].Servo.Kp" = 1
+"Motor[2].Servo.Kvfb" = 0
+"Motor[2].Servo.Ki" = 0
+"Motor[2].Servo.Kvff" = 0
+"Motor[2].MaxDac" = 3932
+"Motor[2].DacBias" = -23.5
+"Motor[2].PosSf" = 1
+"Motor[2].pEnc" = "EncTable[2].a"
+"Motor[2].PowerOnMode" = 0
+"Motor[2].FatalFeLimit" = 0
+"EncTable[2].pEnc" = "CK3WECS[1].Chan[1].SerialEncDataA.a"
+"EncTable[2].ScaleFactor" = 1
+# Bit $400 toggles read to read (hardware status, 2026-12-07): ignored.
+"CK3WECS[1].Chan[1].SerialEncCmd" = { value = "$2110A0", ignore_bits = "$400" }
+"CK3WECS[1].Chan[1].SerialEncEna" = 1
+
+# Motor 3: the pass-through on axis z, off at power-on
+"UserAlgo.ServoCtrlAddr[3]" = { not = "$0" }
+# Every slot holds user_p_ctrl's address, so gpascii names the first.
+"Motor[3].Ctrl" = "UserAlgo.ServoCtrlAddr[1]"
+"Motor[3].Servo.Kp" = 1
+"Motor[3].Servo.Kvfb" = 0
+"Motor[3].Servo.Ki" = 0
+"Motor[3].Servo.Kvff" = 0
+"Motor[3].MaxDac" = 3932
+"Motor[3].DacBias" = 7
+"Motor[3].PosSf" = 1
+"Motor[3].pEnc" = "EncTable[3].a"
+"Motor[3].PowerOnMode" = 0
+"Motor[3].FatalFeLimit" = 0
+"EncTable[3].pEnc" = "CK3WECS[1].Chan[2].SerialEncDataA.a"
+"EncTable[3].ScaleFactor" = 1
+# Bit $400 toggles read to read (hardware status, 2026-12-07): ignored.
+"CK3WECS[1].Chan[2].SerialEncCmd" = { value = "$2110A0", ignore_bits = "$400" }
+"CK3WECS[1].Chan[2].SerialEncEna" = 1

@@ -1,0 +1,11 @@
+{
+  "name": "nn_hold",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "controller": "v13t-band200",
+  "out_dir": "runs",
+  "hold_s": 1.5,
+  "max_error_um": 2.0,
+  "max_output": 100,
+  "window_margin_um": 10.0
+}

@@ -1,0 +1,504 @@
+{
+ "name": "session_slow_3d_v14d",
+ "rig": "rig.toml",
+ "ck3m": "ck3m.toml",
+ "out_dir": "runs",
+ "controllers": [
+  "nn"
+ ],
+ "nn_controller": "v14d-e1",
+ "repeats": 3,
+ "noise_floor_s": 10,
+ "continue_on_trip": true,
+ "items": [
+  {
+   "name": "suite3d_move_01_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "move",
+    "row": 1,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_move_05_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "move",
+    "row": 5,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_line_00_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "line",
+    "row": 0,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_line_04_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "line",
+    "row": 4,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0,
+    "max_length_um": 1500
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_line_05_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "line",
+    "row": 5,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_arc_00_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "arc",
+    "row": 0,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_arc_01_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "arc",
+    "row": 1,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_arc_02_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "arc",
+    "row": 2,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_arc_07_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "arc",
+    "row": 7,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_spiral_04_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "spiral",
+    "row": 4,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_spiral_05_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "spiral",
+    "row": 5,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0,
+    "max_length_um": 1500
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_spiral_07_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "spiral",
+    "row": 7,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_helix_00_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "helix",
+    "row": 0,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_helix_01_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "helix",
+    "row": 1,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0,
+    "max_length_um": 1500
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_helix_02_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "helix",
+    "row": 2,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.01,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_helix_06_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "helix",
+    "row": 6,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.01,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_raster_01_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "raster",
+    "row": 1,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_raster_03_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "raster",
+    "row": 3,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0,
+    "max_length_um": 1500
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_raster_04_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "raster",
+    "row": 4,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0,
+    "max_length_um": 1500
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_smooth_06_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "smooth",
+    "row": 6,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_smooth_07_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "smooth",
+    "row": 7,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0,
+    "max_length_um": 1500
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  }
+ ]
+}

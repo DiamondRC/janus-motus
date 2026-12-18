@@ -1,0 +1,65 @@
+//Acc84E[0].SerialEncCtrl=$63000b
+//Acc84E[0].Chan[0].SerialEncCmd=$4314A0 // 1st channel 32 bit
+//Acc84E[0].Chan[1].SerialEncCmd=$4314A0 // 2nd channel 32 bit
+
+//X axis upstream
+//-- -- -- 08	Reg A is 8 bit shifted to the left
+//-- -- 20 --	20 is 32 bit enc
+//-- 08 -- --	Reg B is 8 bit shifted to the left
+//00 -- -- --	Unsigned type enc
+Sys.WpKey = $AAAAAAAA
+
+CK3WECS[1].SerialEncCtrl = $1300000B
+// Fint = 5MHz, Fser = 5MHz, encoder triggered on phase, trigger on rising edge, no trigger delay, Biss-C protocol
+CK3WECS[1].Chan[0].SerialEncCmd = $002114A0
+// Command word = 33 (0x21), no parity check, CTS sampling every phase cycle, enable triggering, no conversion from Gray format, 
+// 2 status bits, 32 number bits
+CK3WECS[1].Chan[1].SerialEncCmd = $002114A0
+// Command word = 33 (0x21), no parity check, CTS sampling every phase cycle, enable triggering, no conversion from Gray format, 
+// 2 status bits, 32 number bits
+CK3WECS[1].Chan[2].SerialEncCmd = $002114A0
+// Command word = 33 (0x21), no parity check, CTS sampling every phase cycle, enable triggering, no conversion from Gray format, 
+// 2 status bits, 32 number bits
+CK3WECS[1].Chan[0].SerialEncEna=1
+CK3WECS[1].Chan[1].SerialEncEna=1
+CK3WECS[1].Chan[2].SerialEncEna=1
+
+// Biss C output from Attocube interferometer is only an incremental position!
+
+Motor[1].AbsPosFormat = $0100A000
+Motor[1].pAbsPos=CK3WECS[1].Chan[0].SerialEncDataA.a
+Motor[1].AbsPosSF = 1
+Motor[1].pEnc = EncTable[1].a
+Motor[1].pEnc2 = EncTable[1].a
+Motor[1].ServoCtrl = 1
+Motor[1].PosSf = 1 // janus: the pass-through sends 1 DAC count per PandA count (see below)
+//Motor[1].PosUnit = 5 // Nanometer
+
+Motor[2].AbsPosFormat = $0100A000
+Motor[2].pAbsPos=CK3WECS[1].Chan[1].SerialEncDataA.a
+//Motor[2].AbsPosSF = 0.128 // Scale to nanometers
+Motor[2].AbsPosSF = 1
+Motor[2].pEnc = EncTable[2].a
+Motor[2].pEnc2 = EncTable[2].a
+Motor[2].ServoCtrl = 1
+//Motor[2].PosSf = 0.128 // Scale to nanometers
+Motor[2].PosSf = 1 // janus: the pass-through sends 1 DAC count per PandA count (see below)
+//Motor[2].PosUnit = 5 // Nanometer
+
+Motor[3].AbsPosFormat = $0100A000
+Motor[3].pAbsPos=CK3WECS[1].Chan[2].SerialEncDataA.a
+//Motor[3].AbsPosSF = 0.128 // Scale to nanometers
+Motor[3].AbsPosSF = 1
+Motor[3].pEnc = EncTable[3].a
+Motor[3].pEnc2 = EncTable[3].a
+Motor[3].ServoCtrl = 1
+//Motor[3].PosSf = 0.128 // Scale to nanometers
+Motor[3].PosSf = 1 // janus: the pass-through sends 1 DAC count per PandA count (see below)
+Motor[3].PosUnit = 5 // Nanometer
+
+// janus: PosSf is 1, the project's own value: the pass-through gives the
+// amplifier one DAC count per PandA command count, the plant every janus
+// measurement and gain was made on (x: ~1.09 um per count, travel 2026-10-16
+// and Brett's PID 2026-10-08). A lock at 0.256 (2026-12-07, inferred from
+// the LQR notes) gave 0.28 um per count instead, a 1/0.256 weaker plant, and
+// the PID unstable on its October gains (2026-12-08).

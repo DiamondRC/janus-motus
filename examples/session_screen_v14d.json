@@ -1,0 +1,20 @@
+{
+ "name": "session_screen_v14d",
+ "rig": "rig.toml",
+ "ck3m": "ck3m.toml",
+ "out_dir": "runs",
+ "controllers": ["nn"],
+ "nn_controller": "v14d-e1",
+ "repeats": 1,
+ "noise_floor_s": 30,
+ "continue_on_trip": true,
+ "items": [
+  {"name": "hold_3d", "kind": "hold", "axes": ["x", "y", "z"], "hold_s": 10.0},
+  {"name": "suite_helix", "kind": "suite", "axes": ["x", "y", "z"],
+   "suite": {"rows": [0, 1, 2, 3, 4, 5, 6, 7], "families": ["helix"]},
+   "guard": {"max_error_um": 50.0, "window_margin_um": 50.0}},
+  {"name": "suite_spiral_05", "kind": "suite", "axes": ["x", "y", "z"],
+   "suite": {"rows": [5], "families": ["spiral"]},
+   "guard": {"max_error_um": 50.0, "window_margin_um": 50.0}}
+ ]
+}

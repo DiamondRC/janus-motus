@@ -1,0 +1,8 @@
+{
+  "name": "nn_shadow_v14d",
+  "rig": "rig.toml",
+  "controller": "v14d-e1",
+  "out_dir": "runs",
+  "duration_s": 2.0,
+  "rest_counts": [1500, -2500, 800]
+}

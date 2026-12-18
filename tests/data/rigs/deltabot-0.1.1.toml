@@ -1,0 +1,199 @@
+# FROZEN TEST FIXTURE: a copy of the deltabot rig as of 2026-12-08 (FPGA 0.1.1, Brett's PID as PID1).
+# Tests run against this, not examples/, so changing the live rig, its board
+# or its runs never changes what the tests check. Edit only to change a test.
+# Block and field names here are the ones the live bl99p-mo-panda-03 image
+# reports; check them with "*BLOCKS?" and "<BLOCK>.*?" after an FPGA change.
+# The rig as it was on FPGA 0.1.1 (Brett's PID as PID1), kept for the runs
+# recorded on it. The live rig is rig.toml.
+name = "deltabot"
+
+# The PandA image this rig runs: its blocks and fields as the build wrote them
+# (autogen/config_d, copied in with `janus-motus board import`). FPGA 0.1.1
+# 06675dcc, flashed 2026-10-16.
+board = "../boards/pandabox-lqr-0.1.1"
+panda_address = "bl99p-mo-panda-03"
+
+# PCAP samples at twice the PID loop rate so the capture, not the loop, is
+# the wider band. Nyquist: 20 kHz resolves everything a 10 kHz loop produces.
+sample_rate_hz = 20000
+
+# Interferometer resolution: picometres per encoder count (0.256 nm).
+pm_per_count = 256
+axes = ["x", "y", "z"]
+
+# PGEN's rate for open-loop runs (recon). The CK3M's servo, which writes each
+# amplifier's DAC, runs at 20 kHz since 2026-10-14 (Gate3[0].ServoClockDiv=0),
+# so a 20 kHz table reaches the stage to just under 10 kHz. Closed-loop runs
+# still step at [pid] rate_hz.
+open_loop_rate_hz = 20000
+
+# Raised envelopes for high bands (2026-10-15). safe_amplitude (per axis)
+# bounds displacement, which is low-frequency; a multisine whose every line
+# is at or above raised_command_min_hz may set its own envelope_counts up to
+# max_command_counts instead. At 2 kHz a count moves X ~0.01 nm, so 2000
+# counts is ~20 nm; the CK3M clamps its DAC at MaxDac 3932.
+max_command_counts = 2000
+raised_command_min_hz = 2000
+
+# Starts an open-loop run's PGEN and PCAP clocks on the same FPGA tick, via
+# this BITS block's A/OUTA (2026-10-15). Set one after another they ran at a
+# new offset each run, and a command step was recorded 0-25 us late: an
+# 18-20 degree jump at 5 kHz between otherwise identical runs.
+clock_sync = "BITS"
+
+command_source = "PGEN1.OUT"
+pgen_block = "PGEN1"
+# Further PGENs, for driving several axes at once (travel corners). PGEN2 is
+# also the LQR shadow's; the two are never used in the same run. PGEN3 since
+# the 2026-10-16 reflash (FPGA 0.1.1 06675dcc).
+extra_pgens = ["PGEN2", "PGEN3"]
+clock_block = "CLOCK1"   # advances PGEN, one setpoint per loop iteration
+capture_clock = "CLOCK2" # triggers PCAP at sample_rate_hz
+calc_block = "CALC1"     # spare adder, used only by the injection test
+
+[pid]
+block = "PID1"
+rate_hz = 10000
+setpoint_source = "PGEN1.OUT"
+feedback_source = "INENC1.VAL"
+
+# Picometres per setpoint unit. The PID scales its encoder input by
+# PV_SCALE = 0.256 before comparing, so one setpoint unit is 1/0.256 = 3.906
+# counts; with 256 pm counts that makes the setpoint nanometres, as the PID
+# works internally. Every drive report checks this ratio against what the
+# stage actually did.
+setpoint_pm = 1000
+
+# Loop signals captured alongside the encoders. The live image exposes
+# only REAL_OUTPUT as a pos_out; builds carrying ERR_FULL, ERR_DIFF and
+# ERR_PREV can list them here.
+capture_fields = ["REAL_OUTPUT"]
+
+# Loaded verbatim into PID1 before every drive run, so a run is reproducible
+# from its rig file alone. PID_PERIOD_I is NOT listed: janus derives it from
+# rate_hz (125 MHz / 10 kHz = 12500 ticks).
+#
+# DT_I and DT_INV_I stay at 1: this image folds dt into the gains themselves,
+# so writing 1/rate there would rescale the whole loop.
+#
+# Every value is checked against the register's fixed-point layout before the
+# run: KP/KV/KI/KD/KVFF/KPFF top out just under 64, KAFF just under 2048, and
+# K_TOT just under 2.
+[pid.gains]
+KP_I = 0.004
+KV_I = 0.9
+KI_I = 0.0002
+KD_I = 0.0       # unused on this stage
+KVFF_I = 3.7
+KAFF_I = 100.0
+KPFF0_I = 0.0
+KPFF1_I = 0.00196 # above ~8e-3 this saturates a 3932-count output
+
+K_TOT_I = 1.0    # overall output scale, not a proportional gain
+DT_I = 1.0
+DT_INV_I = 1.0
+MAX_OUTPUT_I = 3932.0
+MAX_INTEGRAL_I = 28000.0
+DIR_TOGGLE_I = 0.0
+DO_VEL_DIFF_I = 0.0
+
+# The LQR, run in shadow alongside the PID (drive --shadow-lqr) or in its
+# place (drive --lqr): its axes
+# 0-2 take the rig axes x, y, z. The LQR converts SETPOINTS by 0.256 as well
+# as positions, so it is fed encoder counts: 'pgen' replays the trajectory in
+# counts, in lockstep with the PID's, as the driven axis's absolute setpoint
+# (the PID's is absolute too); 'holds' hold each other axis at its start.
+# All idle blocks, restored after.
+[lqr]
+block = "LQR1"
+pgen = "PGEN2"
+holds = ["COUNTER5", "COUNTER6", "COUNTER7"]
+# output_range = [lo, hi]   # set once the image's U0-2 width is known
+# drive --lqr: the LQR drives instead of the PID, its other setpoints ZERO.
+# Its output has no clamp, so a watchdog hands the report back to the reset
+# PID past either limit: following error in nm, output in counts. From the
+# PID's trapezoid A, the DMDc gains should sit ~22 um off at most (no
+# integral, y/z cross-terms) and need |U| up to ~3,400.
+abort_error = 50000.0
+abort_output = 10000.0
+
+# safe_amplitude bounds an open-loop DAC command; safe_travel bounds a
+# closed-loop position excursion. Different quantities, different units.
+#
+# dac is the output an axis's amplifier command goes out on: each OUTENC is
+# read by the CK3M, which passes it 1x to that axis's amplifier. recon routes
+# PGEN straight into it and holds the other axes' at ZERO. OUTENC2/3 were set
+# up like OUTENC1 (BISS, 32 bits, Signed Binary) on 2026-10-14. recon refuses
+# an output configured differently from OUTENC1, or a switch that would step
+# a command past 2,000 counts.
+#
+# safe_offset is the largest constant command (counts) a campaign may hold
+# an axis at, under its excitation (offset + excitation peak must stay
+# within it too). The stage is a flexure on springs, so a held command is a
+# held position: ~1.09/0.90/0.97 um per count on x/y/z near rest, a little
+# less towards the ends (the spring stiffens ~5-10% by 1.5-2 mm).
+#
+# [negative, positive], from the measured end stops (2026-10-16:
+# travel_wide/20261016-130553, travel_far/20261016-132016, corners
+# travel_corners/20261016-132533), in um from rest:
+#   x -1601 / +1581, y -2118 / +1086, z -1469 / +1687
+# Each limit is 0.875 of its end (the 1.4 of 1.6 mm asked for) less 40 um
+# for the other axes moving the stops (corners), over the spring constant.
+# y's rest sits ~0.5 mm towards y+, hence its lopsided limits.
+#
+# stops_um are those ends. A campaign predicts the motion of every command
+# that is not a plain multisine (moves, noise, sweeps, several axes at once)
+# through the measured response and keeps it within usable_fraction of
+# them, less a margin: the same rule safe_offset was set by.
+#
+# travel_search is the ceiling for the travel command, which pushes each
+# axis (and each pair, to the corners) out until it meets its end stop. It
+# stops at the first contact; this is only the most it may ever command.
+# 2026-10-16: no stop within +-1.03 mm on any axis (travel/20261016-124621),
+# so raised to find the real ends: 3900 counts, just under the CK3M's MaxDac
+# 3932 (a clamped command would also read as a stage that stopped moving).
+# That is ~4.2 mm on x, ~3.5 mm on y, ~3.8 mm on z.
+# What a command may be predicted to reach: usable_fraction of each axis's
+# stops_um, less stop_margin_um (how far the other axes moved the stops at
+# the corners). The same rule safe_offset was set by.
+[stage]
+usable_fraction = 0.875
+stop_margin_um = 40.0
+
+# The plant model janus predicts and simulates the stage with. frf: the
+# measured response of a profile run (all nine paths); linear: the axes'
+# um_per_count with one mode (for tests and quick checks).
+[plant]
+kind = "frf"
+baseline = "../plant/deltabot-frf"
+
+[axis.x]
+encoder = "INENC1.VAL"
+encoder_out = "OUTENC1"  # reports this axis to the downstream controller
+dac = "OUTENC1.VAL"
+safe_amplitude = 500.0
+safe_offset = [-1250.0, 1230.0]
+stops_um = [-1601.0, 1581.0]  # measured 2026-10-16, um from rest
+um_per_count = 1.088  # static gain near rest (travel, 2026-10-16)
+travel_search = 3900.0
+safe_travel = 2343750.0  # counts = 600 um; a stand-in, not a measured limit -- set the real one
+
+[axis.y]
+encoder = "INENC2.VAL"
+dac = "OUTENC2.VAL"
+safe_amplitude = 500.0
+safe_offset = [-2010.0, 1000.0]
+stops_um = [-2118.0, 1086.0]  # measured 2026-10-16, um from rest
+um_per_count = 0.899  # static gain near rest (travel, 2026-10-16)
+travel_search = 3900.0
+safe_travel = 2343750.0  # counts = 600 um; a stand-in, not a measured limit -- set the real one
+
+[axis.z]
+encoder = "INENC3.VAL"
+dac = "OUTENC3.VAL"
+safe_amplitude = 500.0
+safe_offset = [-1290.0, 1470.0]
+stops_um = [-1469.0, 1687.0]  # measured 2026-10-16, um from rest
+um_per_count = 0.971  # static gain near rest (travel, 2026-10-16)
+travel_search = 3900.0
+safe_travel = 2343750.0  # counts = 600 um; a stand-in, not a measured limit -- set the real one

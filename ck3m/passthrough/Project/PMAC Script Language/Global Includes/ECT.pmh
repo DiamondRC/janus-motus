@@ -1,0 +1,39 @@
+//Interferometer
+EncTable[1].type = 1
+//EncTable[1].index1=8
+//EncTable[1].index2=8
+//EncTable[1].index3=0
+//EncTable[1].index4=0
+//EncTable[1].index5=0
+//EncTable[1].pEnc1=Sys.pushm
+EncTable[1].pEnc=CK3WECS[1].Chan[0].SerialEncDataA.a
+//EncTable[1].MaxDelta=0
+EncTable[1].ScaleFactor = 1 //converts to counts
+//EncTable[1].TanHalfPhi=0
+//EncTable[1].CoverSerror=0
+
+EncTable[2].type = 1
+//EncTable[2].index1=8
+//EncTable[2].index2=8
+//EncTable[2].index3=0
+//EncTable[2].index4=0
+//EncTable[2].index5=0
+//EncTable[2].pEnc1=Sys.pushm
+EncTable[2].pEnc = CK3WECS[1].Chan[1].SerialEncDataA.a
+//EncTable[2].MaxDelta=0
+EncTable[2].ScaleFactor = 1 //converts to counts
+//EncTable[2].TanHalfPhi=0
+//EncTable[2].CoverSerror=0
+
+EncTable[3].type = 1
+//EncTable[3].index1=8
+//EncTable[3].index2=8
+//EncTable[3].index3=0
+//EncTable[3].index4=0
+//EncTable[3].index5=0
+//EncTable[3].pEnc1=Sys.pushm
+EncTable[3].pEnc=CK3WECS[1].Chan[2].SerialEncDataA.a
+//EncTable[3].MaxDelta=0
+EncTable[3].ScaleFactor = 1 //converts to counts
+//EncTable[3].TanHalfPhi=0
+//EncTable[3].CoverSerror=0

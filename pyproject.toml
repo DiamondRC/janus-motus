@@ -28,6 +28,9 @@ requires-python = ">=3.11"
 [project.optional-dependencies]
 # Desktop GUI (janus-motus gui). The CLI and analysis need none of these.
 gui = ["pyside6", "pyqtgraph", "qasync"]
+# Bayesian-optimisation gain tuning (janus-motus tune). CPU torch: the tuner's
+# GP is small and runs one thread per process (tune.optimiser).
+tune = ["torch", "botorch", "gpytorch"]
 
 [dependency-groups]
 dev = [
@@ -40,6 +43,20 @@ dev = [
     "tox-uv",
     "types-mock",
 ]
+# HDL simulation for the PandA controller blocks (vhdl-panda-motion-controllers'
+# cocotb benches). Needs GHDL with the LLVM or GCC back end (VPI) on PATH.
+hdl = ["cocotb>=2,<3"]
+
+[tool.uv]
+default-groups = ["dev", "hdl"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [project.scripts]
 janus-motus = "janus_motus.__main__:main"
@@ -56,7 +73,7 @@ version_file = "src/janus_motus/_version.py"
 
 [tool.pyright]
 typeCheckingMode = "strict"
-reportMissingImports = false # Ignore missing stubs in imported modules
+reportMissingImports = false   # Ignore missing stubs in imported modules
 reportMissingTypeStubs = false # h5py, pandablocks and friends ship no stubs
 
 [tool.pytest.ini_options]
@@ -65,7 +82,19 @@ addopts = """
     --tb=native -vv
     """
 # https://iscinumpy.gitlab.io/post/bound-version-constraints/#watch-for-warnings
-filterwarnings = "error"
+filterwarnings = [
+    "error",
+    # gpytorch/linear_operator call torch.jit.script at import time, which
+    # torch deprecates. Not actionable here (tune extra only).
+    "ignore:.*torch.jit.script.*:FutureWarning",
+    "ignore:.*torch.jit.script.*:DeprecationWarning",
+    # botorch's acquisition optimiser warns and retries with fresh initial
+    # conditions when L-BFGS-B stalls: benign and self-recovering.
+    "ignore:Optimization failed:RuntimeWarning",
+    # gpytorch rounds a GP's tiny negative variances up and says so: benign,
+    # and routine when scores tie (the faked board's trials all score alike).
+    "ignore:Negative variance values detected",
+]
 # Doctest python code in docs, python code in src docstrings, test functions in tests
 testpaths = "docs src tests"
 
@@ -131,6 +160,8 @@ commands = [
 [tool.ruff]
 src = ["src", "tests"]
 line-length = 88
+# A copy of the upstream PandA layer's server extension, kept as it is.
+extend-exclude = ["image/meta-janus"]
 lint.select = [
     "B",   # flake8-bugbear - https://docs.astral.sh/ruff/rules/#flake8-bugbear-b
     "C4",  # flake8-comprehensions - https://docs.astral.sh/ruff/rules/#flake8-comprehensions-c4

@@ -1,0 +1,85 @@
+/*
+motor[1].Servo.Kp = 0.007
+motor[1].Servo.Kvfb = 1.0
+motor[1].Servo.Ki = 0.01
+Motor[1].Servo.Kvff = 20.0
+Motor[1].JogSpeed = 100
+Motor[1].InPosBand = 1000
+
+motor[2].Servo.Kp = 0.007
+motor[2].Servo.Kvfb = 1.0
+motor[2].Servo.Ki = 0.01
+Motor[2].Servo.Kvff = 20.0
+Motor[2].JogSpeed = 100
+Motor[2].InPosBand = 1000
+
+motor[3].Servo.Kp = 0.007
+motor[3].Servo.Kvfb = 1.0
+motor[3].Servo.Ki = 0.01
+Motor[3].Servo.Kvff = 20.0
+Motor[3].JogSpeed = 100
+Motor[3].InPosBand = 1000
+*/
+
+// Clear all the gains to do an OL test
+motor[1].Servo.Kp = 1.0 // janus: the 1x pass-through (user_p_ctrl: out = Kp * ActPos)
+motor[1].Servo.Kvfb = 0.0
+motor[1].Servo.Ki = 0.0
+Motor[1].Servo.Kvff = 0.0
+Motor[1].JogSpeed = 100
+Motor[1].InPosBand = 1000
+//Motor[1].FatalFeLimit = 1000000
+//Motor[1].WarnFeLimit = 1000000
+
+motor[2].Servo.Kp = 1.0 // janus: the 1x pass-through (user_p_ctrl: out = Kp * ActPos)
+motor[2].Servo.Kvfb = 0.0
+motor[2].Servo.Ki = 0.0
+Motor[2].Servo.Kvff = 0.0
+Motor[2].JogSpeed = 100
+Motor[2].InPosBand = 1000
+//Motor[2].FatalFeLimit = 1000000
+//Motor[2].WarnFeLimit = 1000000
+
+motor[3].Servo.Kp = 1.0 // janus: the 1x pass-through (user_p_ctrl: out = Kp * ActPos)
+motor[3].Servo.Kvfb = 0.0
+motor[3].Servo.Ki = 0.0
+Motor[3].Servo.Kvff = 0.0
+Motor[3].JogSpeed = 100
+Motor[3].InPosBand = 1000
+//Motor[3].FatalFeLimit = 1000000
+//Motor[3].WarnFeLimit = 1000000
+
+/* Current mode
+motor[1].Servo.Kp = 60
+motor[1].Servo.Kvfb = 0.3
+motor[1].Servo.Ki = 0.001
+
+motor[2].Servo.Kp = 50
+motor[2].Servo.Kvfb = 0.15
+motor[2].Servo.Ki = 0.001
+
+motor[3].Servo.Kp = 60
+motor[3].Servo.Kvfb = 0.4
+motor[3].Servo.Ki = 0.001
+*/
+
+Motor[1].FatalFeLimit = 0
+Motor[1].WarnFeLimit = 0
+Motor[2].FatalFeLimit = 0
+Motor[2].WarnFeLimit = 0
+Motor[3].FatalFeLimit = 0
+Motor[3].WarnFeLimit = 0
+
+// janus: every motor runs the pass-through servo routine (pp_proj.ini
+// [RTUSRCCODE] puts user_p_ctrl at ServoCtrlAddr[1..3]). Set here, not only in
+// pp_save.cfg, so every load of the project sets it.
+Motor[1].Ctrl = UserAlgo.ServoCtrlAddr[1]
+Motor[2].Ctrl = UserAlgo.ServoCtrlAddr[2]
+Motor[3].Ctrl = UserAlgo.ServoCtrlAddr[3]
+
+// janus: no motor closes its loop at power-on. They are enabled by hand
+// (#1..3j/) once the PandA is up with its outputs idle. After a power cut the
+// CK3M must never drive the stage on its own.
+Motor[1].PowerOnMode = 0
+Motor[2].PowerOnMode = 0
+Motor[3].PowerOnMode = 0

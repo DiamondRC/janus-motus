@@ -1,0 +1,70 @@
+{
+  "name": "session_tune_z",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "out_dir": "runs",
+  "pid_axis": "z",
+  "controllers": [
+    "nn"
+  ],
+  "repeats": 1,
+  "noise_floor_s": 5,
+  "continue_on_trip": true,
+  "items": [
+    {
+      "name": "drive_z",
+      "drive": "drive_z.json",
+      "axes": [
+        "z"
+      ]
+    },
+    {
+      "name": "hold_z",
+      "kind": "hold",
+      "hold_s": 1.0,
+      "axes": [
+        "z"
+      ]
+    },
+    {
+      "name": "line_+z_1.5mm_s",
+      "kind": "shape",
+      "axes": [
+        "z"
+      ],
+      "shape": {
+        "shape": "line",
+        "direction": "+z",
+        "length_um": 600,
+        "timing": "constant",
+        "speed_um_s": 1500,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 1500
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "line_-z_3mm_s",
+      "kind": "shape",
+      "axes": [
+        "z"
+      ],
+      "shape": {
+        "shape": "line",
+        "direction": "-z",
+        "length_um": 600,
+        "timing": "constant",
+        "speed_um_s": 3000,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 1500
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# A plant model: what the stage does with a command, learned from captures.
+kind = "plant"
+name = "tcn-linskip-fp32-e2"
+description = "TCN with a frozen least-squares linear skip, 64-sample window, 10 kHz"
+rate_hz = 10000
+axes = ["x", "y", "z"]
+inputs = ["position", "velocity", "dac"]
+units = "position nm from rest; command DAC counts"
+
+[source]
+repo = "nn-motion-control"
+checkpoint = "runs/frozen/deltabot_panda_10k_plant_linskip_fp32_e2.pth"
+config = "configs/plant_panda_10k_tcn_linskip_fp32.json"
+system = "system_panda_10k.toml"
+champion = "champions_system_panda_10k.json"
+data = "data/panda_10k.h5 (not kept here; the dump's copy is truncated)"
+imported = "2026-12-07"

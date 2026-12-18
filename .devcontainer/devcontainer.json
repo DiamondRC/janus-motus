@@ -63,10 +63,19 @@
             "source": "devcontainer-shared-cache",
             "target": "/cache",
             "type": "volume"
-        }
+        },
+        // Keep Claude Code transcripts, memory and settings across rebuilds
+        {
+            "source": "claude-home",
+            "target": "/root/.claude",
+            "type": "volume"
+        },
+        // Shared raw rig data (e.g. brett_pid_tuning), at the same path as on
+        // the host. Read-only: these are reference captures, not scratch.
+        "source=/scratch/raw_data,target=/scratch/raw_data,type=bind,readonly"
     ],
     // Mount the parent as /workspaces so we can pip install peers as editable
     "workspaceMount": "source=${localWorkspaceFolder}/..,target=/workspaces,type=bind",
     // After the container is created, recreate the venv then make pre-commit first run faster
-    "postCreateCommand": "uv venv --clear && uv sync && pre-commit install --install-hooks"
+    "postCreateCommand": "uv venv --clear && uv sync --extra gui && pre-commit install --install-hooks"
 }

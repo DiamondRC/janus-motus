@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+
 from janus_motus.config import (
     ChirpSpec,
     ExperimentConfig,
@@ -21,8 +22,8 @@ def _config(tmp_path: Path, fraction: float = 0.1) -> ExperimentConfig:
         panda_address="panda-test",
         sample_rate_hz=2000.0,
         axes=(
-            AxisWiring("x", "FMC_ACQ427.OUT.VAL1", "INENC1.VAL", 500.0),
-            AxisWiring("y", "FMC_ACQ427.OUT.VAL2", "INENC2.VAL", 400.0),
+            AxisWiring("x", "INENC1.VAL", 500.0, dac="FMC_ACQ427.OUT.VAL1"),
+            AxisWiring("y", "INENC2.VAL", 400.0, dac="FMC_ACQ427.OUT.VAL2"),
         ),
         command_source="PGEN.OUT",
         pgen_block="PGEN",
@@ -53,7 +54,7 @@ def test_write_preview_creates_record(tmp_path: Path):
     config = _config(tmp_path)
     written = write_preview(config)
 
-    record = config.record_dir()
+    record = config.latest_run_dir()
     assert (record / "manifest.json").exists()
     for axis in ("x", "y"):
         for kind in ("chirp", "multisine"):
@@ -66,7 +67,7 @@ def test_write_preview_creates_record(tmp_path: Path):
 def test_manifest_records_headroom_and_lines(tmp_path: Path):
     config = _config(tmp_path, fraction=0.2)
     write_preview(config)
-    manifest = json.loads((config.record_dir() / "manifest.json").read_text())
+    manifest = json.loads((config.latest_run_dir() / "manifest.json").read_text())
 
     x_multisine = manifest["axes"]["x"]["multisine"]
     assert abs(x_multisine["headroom_fraction"] - 0.2) < 1e-6
@@ -78,6 +79,4 @@ def test_multisine_peak_respects_the_envelope(tmp_path: Path):
     config = _config(tmp_path, fraction=0.3)
     built = build_multisine(config, "y")  # y envelope is 400
     assert built.waveform.peak <= 400.0
-    assert (
-        abs(float(np.max(np.abs(built.waveform.samples))) - 0.3 * 400.0) < 1e-3
-    )
+    assert abs(float(np.max(np.abs(built.waveform.samples))) - 0.3 * 400.0) < 1e-3

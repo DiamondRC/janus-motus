@@ -1,0 +1,8 @@
+{
+  "name": "profile_low",
+  "out_dir": "runs",
+  "axes": ["x", "y", "z"],
+  "bands": ["band_low.json"],
+  "capture_rate_hz": 40000,
+  "ck3m": "ck3m.toml"
+}

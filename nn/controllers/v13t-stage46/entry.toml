@@ -1,0 +1,22 @@
+# A deployable neural-network controller: what `image stage --nn` builds in.
+kind = "controller"
+name = "v13t-stage46"
+description = "3-axis MLP (24-128-128-3), workspace-trained, hold feedforward and integral"
+servo_rate_hz = 10000
+axes = ["x", "y", "z"]
+# Commands are clamped to this range in the network itself (DAC counts).
+safe_lo = [-1286, -2062, -1336]
+safe_hi = [1271, 1054, 1520]
+trained_on = "system_panda_10k (campaign/profile/travel captures, 2026-10)"
+plant = "tcn-linskip-fp32-e2"
+
+[source]
+repo = "nn-motion-control"
+checkpoint = "runs/frozen/deltabot_panda_10k_controller_ws_v13t_stage46.pth"
+config = "configs/controller_panda_10k_tcn_workspace_v13t.json"
+exported_with = "nn-motion-control export-fpga (hdl: deploy/hdl.py, 16 lanes)"
+imported = "2026-12-07"
+
+# hdl/        nn_consts.vhd and the .mem weights, as the FPGA build takes them
+# vectors/    bit-exact closed-loop test vectors (the cocotb benches replay them)
+# checkpoint.pth, export.json, export_manifest.json: the trained model and its export record

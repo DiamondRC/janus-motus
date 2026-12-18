@@ -1,0 +1,38 @@
+{
+  "name": "tune_servo_wide",
+  "session": "session_tune.json",
+  "references": {
+    "tracking": [
+      "drive",
+      "hold"
+    ],
+    "tripping": [
+      "line_+x_1.5mm_s",
+      "line_-x_3mm_s"
+    ]
+  },
+  "objective": "blend",
+  "plant": "../nn/plants/modal-20261210/model.npz",
+  "rest_counts": -10565,
+  "space": {
+    "decades": 1.0,
+    "gains": {
+      "KP_I": {
+        "lo": 0.004,
+        "hi": 0.4,
+        "log": true
+      }
+    }
+  },
+  "sim": {
+    "seeds": 4,
+    "budget": 100,
+    "n_init": 12
+  },
+  "hardware": {
+    "budget": 100,
+    "envelope": 1.5,
+    "max_trips": 10,
+    "incumbent_repeats": 2
+  }
+}

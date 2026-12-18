@@ -69,3 +69,27 @@ lockfiles/
 
 # ruff cache
 .ruff_cache/
+
+# Rig captures and run records (large HDF5/SVG output)
+examples/runs/
+info/
+
+# Working notes about the rig, board and controllers (local, not committed)
+notes/
+
+
+
+
+# PandA image builds (janus-motus image ...): the framework checkout, the
+# Vivado project, the Yocto work tree and the built images. Large and
+# reproducible from fpga/, image/ and nn/.
+build/
+
+# Personal Claude Code permissions (not shared)
+.claude/settings.local.json
+export/
+
+# Drawn evaluation-suite references (57 MB each): redraw with nn/tools/draw_suite.py
+nn/controllers/*/references/suite_rest.npz
+# The CK3M key list ck3m pair writes for this rig
+ck3m/passthrough/Project/Configuration/janus_authorized_keys

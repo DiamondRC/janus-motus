@@ -3,10 +3,12 @@ repos:
     rev: v5.0.0
     hooks:
       - id: check-added-large-files
-        exclude: ^uv.lock
+        exclude: ^(uv\.lock|models/.*\.tar\.gz|image/meta-janus/recipes-panda/panda-fpga/files/boot/boot\.bin|nn/plants/tcn-linskip-fp32-e2/checkpoint\.pth)$
       - id: check-yaml
       - id: check-merge-conflict
       - id: end-of-file-fixer
+        # Copies kept byte for byte: synced HDL, board descriptions, exports, the CK3M project.
+        exclude: ^(fpga/modules|boards|tests/data/boards|nn/controllers|ck3m/passthrough)/
 
   - repo: local
     hooks:

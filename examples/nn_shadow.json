@@ -1,0 +1,8 @@
+{
+  "name": "nn_shadow",
+  "rig": "rig.toml",
+  "controller": "v13t-band200",
+  "out_dir": "runs",
+  "duration_s": 2.0,
+  "rest_counts": [1500, -2500, 800]
+}

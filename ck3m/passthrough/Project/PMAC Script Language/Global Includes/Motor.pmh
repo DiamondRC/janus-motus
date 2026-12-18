@@ -1,0 +1,38 @@
+Sys.WpKey = $AAAAAAAA
+
+CK3WAX[0].Chan[0].PackOutData = 0 // Unpack Output Data
+CK3WAX[0].Chan[1].PackOutData = 0 // Unpack Output Data
+CK3WAX[0].Chan[2].PackOutData = 0 // Unpack Output Data
+CK3WAX[0].Chan[3].PackOutData = 0 // Unpack Output Data
+
+CK3WAX[0].Chan[0].OutputMode = 3 // Set output to true DAC mode
+CK3WAX[0].Chan[1].OutputMode = 3 // Set output to true DAC mode
+CK3WAX[0].Chan[2].OutputMode = 3 // Set output to true DAC mode
+CK3WAX[0].Chan[3].OutputMode = 3 // Set output to true DAC mode
+
+//Motor[1].MaxDac = 32767 // Trust amplifier set to current mode
+Motor[1].MaxDac = 3932 //Max volts 24, so 3932/32767*10 = 1.19V equivalent to 23.8V at output (amp volt mode has 20x gain)
+Motor[1].pLimits = 0
+Motor[1].pAmpFault = 0
+Motor[1].pAmpEnable = CK3WAX[0].Chan[0].OutCtrl.a
+Motor[1].pDac=CK3WAX[0].Chan[0].pwm[0].a
+
+//Motor[2].MaxDac = 32767 // Trust amplifier set to current mode
+Motor[2].MaxDac = 3932
+Motor[2].pLimits = 0
+Motor[2].pAmpFault = 0
+Motor[2].pAmpEnable = CK3WAX[0].Chan[1].OutCtrl.a
+Motor[2].pDac=CK3WAX[0].Chan[1].pwm[0].a
+
+//Motor[3].MaxDac = 32767 // Trust amplifier set to current mode
+Motor[3].MaxDac = 3932
+Motor[3].pLimits = 0
+Motor[3].pAmpFault = 0
+Motor[3].pAmpEnable = CK3WAX[0].Chan[2].OutCtrl.a
+Motor[3].pDac=CK3WAX[0].Chan[2].pwm[0].a
+
+// janus: the amplifier offsets the CK3M ran with through every janus
+// measurement (live 2026-10-14 and still saved, 2026-12-07), in DAC counts.
+Motor[1].DacBias = -8.5
+Motor[2].DacBias = -23.5
+Motor[3].DacBias = 7

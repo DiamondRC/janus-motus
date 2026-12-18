@@ -1,0 +1,74 @@
+void SetEnumGlobalVar(enum globalP var, double data)
+{
+  pshm->P[var] = data;
+}
+
+double GetEnumGlobalVar(enum globalP var)
+{
+  return pshm->P[var];
+}
+
+void SetEnumGlobalArrayVar(enum globalParray var, unsigned index, double data)
+{
+  pshm->P[(var + index)&MAX_P_MASK] = data;
+}
+
+double GetEnumGlobalArrayVar(enum globalParray var, unsigned index)
+{
+  return pshm->P[(var + index)&MAX_P_MASK];
+}
+
+void SetEnumCSGlobalVar(enum csglobalQ var, unsigned cs, double data)
+{
+  pshm->Coord[cs & MAX_COORDS_MASK].Q[var] = data;
+}
+
+double GetEnumCSGlobalVar(enum csglobalQ var, unsigned cs)
+{
+  return pshm->Coord[cs & MAX_COORDS_MASK].Q[var];
+}
+
+void SetEnumCSGlobalArrayVar(enum csglobalQarray var, unsigned index, unsigned cs, double data)
+{
+  pshm->Coord[cs & MAX_COORDS_MASK].Q[(var + index)&MAX_Q_MASK] = data;
+}
+
+double GetEnumCSGlobalArrayVar(enum csglobalQarray var, unsigned index, unsigned cs)
+{
+  return pshm->Coord[cs & MAX_COORDS_MASK].Q[(var + index)&MAX_Q_MASK];
+}
+
+void SetEnumPtrVar(enum ptrM var, double data)
+{
+  im_write(pshm->Mdef + var, data, &pshm->Ldata);
+}
+
+double GetEnumPtrVar(enum ptrM var)
+{
+  return im_read(pshm->Mdef + var, &pshm->Ldata);
+}
+
+void SetEnumPtrArrayVar(enum ptrMarray var, unsigned index, double data)
+{
+  im_write(pshm->Mdef + ((var + index)&MAX_M_MASK), data, &pshm->Ldata);
+}
+
+double GetEnumPtrArrayVar(enum ptrMarray var, unsigned index)
+{
+  return im_read(pshm->Mdef + ((var + index)&MAX_M_MASK), &pshm->Ldata);
+}
+
+#define SetGlobalVar(i, x)              SetEnumGlobalVar(i, x)
+#define SetGlobalArrayVar(i, j, x)      SetEnumGlobalArrayVar(i, j, x)
+#define GetGlobalVar(i)                 GetEnumGlobalVar(i)
+#define GetGlobalArrayVar(i, j)         GetEnumGlobalArrayVar(i, j)
+
+#define SetCSGlobalVar(i, j, x)         SetEnumCSGlobalVar(i, j, x)
+#define SetCSGlobalArrayVar(i, j, k, x) SetEnumCSGlobalArrayVar(i, j, k, x)
+#define GetCSGlobalVar(i, j)            GetEnumCSGlobalVar(i, j)
+#define GetCSGlobalArrayVar(i, j, k)    GetEnumCSGlobalArrayVar(i, j, k)
+
+#define SetPtrVar(i, x)                 SetEnumPtrVar(i, x)
+#define SetPtrArrayVar(i, j, x)         SetEnumPtrArrayVar(i, j, x)
+#define GetPtrVar(i)                    GetEnumPtrVar(i)
+#define GetPtrArrayVar(i, j)            GetEnumPtrArrayVar(i, j)

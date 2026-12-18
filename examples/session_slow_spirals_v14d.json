@@ -1,0 +1,165 @@
+{
+ "name": "session_slow_spirals_v14d",
+ "rig": "rig.toml",
+ "ck3m": "ck3m.toml",
+ "out_dir": "runs",
+ "controllers": [
+  "nn"
+ ],
+ "nn_controller": "v14d-e1",
+ "repeats": 1,
+ "noise_floor_s": 10,
+ "continue_on_trip": true,
+ "items": [
+  {
+   "name": "spiral_50_x_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x"
+   ],
+   "shape": {
+    "shape": "spiral",
+    "winds": 10,
+    "radius_um": 25,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "spiral_50_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y"
+   ],
+   "shape": {
+    "shape": "spiral",
+    "winds": 10,
+    "radius_um": 25,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "spiral_50_xz_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "z"
+   ],
+   "shape": {
+    "shape": "spiral",
+    "plane": "xz",
+    "winds": 10,
+    "radius_um": 25,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "spiral_200_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y"
+   ],
+   "shape": {
+    "shape": "spiral",
+    "winds": 2,
+    "radius_um": 100,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_spiral_04_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "spiral",
+    "row": 4,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_spiral_05_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "spiral",
+    "row": 5,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0,
+    "max_length_um": 1500
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  },
+  {
+   "name": "suite3d_spiral_07_25um_s",
+   "kind": "shape",
+   "axes": [
+    "x",
+    "y",
+    "z"
+   ],
+   "shape": {
+    "shape": "suite",
+    "controller": "v13t-band200",
+    "family": "spiral",
+    "row": 7,
+    "timing": "constant",
+    "speed_um_s": 25.0,
+    "max_accel_m_s2": 0.001,
+    "lead_speed_um_s": 25.0
+   },
+   "guard": {
+    "max_error_um": 20.0,
+    "window_margin_um": 30.0
+   }
+  }
+ ]
+}

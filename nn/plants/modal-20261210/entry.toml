@@ -1,0 +1,18 @@
+# A plant model: what the stage does with a command.
+kind = "plant"
+name = "modal-20261210"
+description = "Modal (vector-fitted) linear 3x3 stage with the NN loop's timing: 13 us command delay, 10 kHz hold, 15.15 kHz encoder"
+rate_hz = 10000
+axes = ["x", "y", "z"]
+units = "position nm from rest; command DAC counts"
+
+# y = 2 Re(sum_n r[out, in, n] z[in, n]) + direct @ u, z' = p z + u:
+# poles are the upper half-plane ones (real poles carry a halved residue).
+[source]
+repo = "janus-motus"
+model = "examples/runs/stage_sim/model.npz"
+baseline = "examples/runs/profile/20261015-141040"
+poles = 41
+rel_error_median = 0.0380
+min_damping = 0.01
+made_with = "janus-motus sim export-plant"

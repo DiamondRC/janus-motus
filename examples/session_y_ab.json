@@ -1,0 +1,148 @@
+{
+  "name": "session_y_ab",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "out_dir": "runs",
+  "pid_axis": "y",
+  "controllers": [
+    "eng_A",
+    "eng_B",
+    "bo_y2"
+  ],
+  "pid_gains": {
+    "eng_A": {
+      "KP_I": 0.1,
+      "KV_I": 0.55,
+      "KI_I": 0.0001,
+      "KD_I": 0.0,
+      "KVFF_I": 0.0,
+      "KAFF_I": 0.0,
+      "KPFF0_I": 0.0,
+      "KPFF1_I": 0.00115
+    },
+    "eng_B": {
+      "KP_I": 0.1,
+      "KV_I": 0.55,
+      "KI_I": 0.001,
+      "KD_I": 0.0,
+      "KVFF_I": 2.25,
+      "KAFF_I": 0.0,
+      "KPFF0_I": 0.0,
+      "KPFF1_I": 0.0011
+    },
+    "bo_y2": {
+      "KP_I": 0.02482411265,
+      "KV_I": 0.0,
+      "KI_I": 0.0004781484604,
+      "KD_I": 0.002014249563,
+      "KVFF_I": 0.09188511968,
+      "KAFF_I": 12.55700111,
+      "KPFF1_I": 0.001038342714,
+      "KPFF0_I": 0.0
+    }
+  },
+  "repeats": 3,
+  "noise_floor_s": 10,
+  "continue_on_trip": false,
+  "items": [
+    {
+      "name": "hold_y",
+      "kind": "hold",
+      "hold_s": 5.0,
+      "axes": [
+        "y"
+      ]
+    },
+    {
+      "name": "moves_10_y",
+      "kind": "moves",
+      "axes": [
+        "y"
+      ],
+      "moves": {
+        "waypoints_um": {
+          "y": [
+            0,
+            10,
+            0,
+            -10,
+            0
+          ]
+        },
+        "velocity_um_s": 50.0,
+        "acceleration_um_s2": 500.0,
+        "dwell_s": 0.5,
+        "hold_s": 0.5
+      }
+    },
+    {
+      "name": "moves_50_y",
+      "kind": "moves",
+      "axes": [
+        "y"
+      ],
+      "moves": {
+        "waypoints_um": {
+          "y": [
+            0,
+            50,
+            0,
+            -50,
+            0
+          ]
+        },
+        "velocity_um_s": 75.0,
+        "acceleration_um_s2": 300.0,
+        "dwell_s": 0.5,
+        "hold_s": 0.5
+      }
+    },
+    {
+      "name": "drive_y",
+      "drive": "drive_y.json",
+      "axes": [
+        "y"
+      ]
+    },
+    {
+      "name": "line_+y_1.5mm_s",
+      "kind": "shape",
+      "axes": [
+        "y"
+      ],
+      "shape": {
+        "shape": "line",
+        "direction": "+y",
+        "length_um": 600,
+        "timing": "constant",
+        "speed_um_s": 1500,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 1500
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "line_-y_3mm_s",
+      "kind": "shape",
+      "axes": [
+        "y"
+      ],
+      "shape": {
+        "shape": "line",
+        "direction": "-y",
+        "length_um": 600,
+        "timing": "constant",
+        "speed_um_s": 3000,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 1500
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    }
+  ]
+}

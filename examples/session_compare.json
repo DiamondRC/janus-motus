@@ -1,0 +1,36 @@
+{
+  "name": "session_compare",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "out_dir": "runs",
+  "controllers": ["nn", "servo"],
+  "nn_controller": "v13t-band200",
+  "repeats": 5,
+  "noise_floor_s": 30,
+  "continue_on_trip": true,
+  "items": [
+    {"name": "drive", "drive": "drive.json"},
+    {"name": "trapezoid_a", "drive": "trapezoid_a.json"},
+    {
+      "name": "moves_10", "kind": "moves",
+      "moves": {"waypoints_um": {"x": [0, 10, 0, -10, 0]}, "velocity_um_s": 50.0,
+                "acceleration_um_s2": 500.0, "dwell_s": 0.5, "hold_s": 0.5}
+    },
+    {
+      "name": "moves_50", "kind": "moves",
+      "moves": {"waypoints_um": {"x": [0, 50, 0, -50, 0]}, "velocity_um_s": 75.0,
+                "acceleration_um_s2": 300.0, "dwell_s": 0.5, "hold_s": 0.5}
+    },
+    {
+      "name": "suite_x", "kind": "suite", "repeats": 2,
+      "suite": {"rows": [0, 1, 2, 3, 4, 5, 6, 7]},
+      "guard": {"max_error_um": 50.0, "window_margin_um": 50.0}
+    },
+    {
+      "name": "suite_3d", "kind": "suite", "axes": ["x", "y", "z"],
+      "controllers": ["nn"], "repeats": 1,
+      "suite": {"rows": [0, 1, 2, 3, 4, 5, 6, 7]},
+      "guard": {"max_error_um": 50.0, "window_margin_um": 50.0}
+    }
+  ]
+}

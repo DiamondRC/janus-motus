@@ -1,0 +1,36 @@
+{
+  "name": "travel_far",
+  "rig": "rig.toml",
+  "out_dir": "runs",
+  "ck3m": "ck3m.toml",
+  "capture_rate_hz": 40000,
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "corners": false,
+  "start_counts": 300,
+  "approach_um": 1000,
+  "step_um": 50,
+  "refine": 2,
+  "max_um": 5000,
+  "corner_start": 0.6,
+  "corner_max": 1.2,
+  "ramp_s": 1.0,
+  "hold_s": 0.4,
+  "rest_s": 0.3,
+  "slope_ratio": 0.5,
+  "usable_fraction": 0.875,
+  "stall_ratio": 0.5,
+  "approach_um_by_end": {
+    "x+": 1450,
+    "y-": 1900,
+    "z+": 1650
+  },
+  "ends": [
+    "x+",
+    "y-",
+    "z+"
+  ]
+}

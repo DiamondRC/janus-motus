@@ -1,0 +1,12 @@
+{
+  "name": "nn_suite_mid",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "controller": "v13t-band200",
+  "out_dir": "runs",
+  "rows": [0, 1, 2, 3, 4, 5, 6, 7],
+  "max_peak_um": 200.0,
+  "max_speed_um_s": 5000.0,
+  "max_error_um": 20.0,
+  "window_margin_um": 30.0
+}

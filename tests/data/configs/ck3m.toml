@@ -1,0 +1,78 @@
+# FROZEN TEST FIXTURE: examples/ck3m.toml as of 2026-12-08, host and key
+# made fake so no test can reach the real CK3M.
+# The CK3M (Omron Power PMAC) between the PandA and the amplifiers: it reads
+# each OUTENC over BiSS and passes it 1x to that axis's amplifier.
+#
+# janus only reads it. Every line sent is an element name (Motor[1].Servo.Kp)
+# or numbered variable (P100); assignments, online commands and function
+# calls are refused before anything goes out.
+name = "deltabot-ck3m"
+
+# Reached directly since 2026-10-16 (the p99-ws001 jump host went down);
+# before that through a port forward, localhost:2222 -> 10.177.2.4:22.
+host = "ck3m.test"
+port = 22
+user = "root"
+
+# Private key; its public half goes in the CK3M's /root/.ssh/authorized_keys.
+# ~ expands; a relative path is relative to this file. On this CK3M /root is
+# an aufs RAM layer over the read-only SD card: the key, and the
+# "chmod 755 /root" sshd's StrictModes needs, are lost on a reboot.
+key = "~/.ssh/janus_ck3m_test"
+
+# OpenSSH 6.0 on the CK3M only verifies SHA-1 ssh-rsa signatures, which a
+# modern client no longer sends unless asked. (It cannot take ed25519 keys.)
+legacy_rsa = true
+
+gpascii = "gpascii"  # /opt/ppmac/gpascii/gpascii if it is not on root's PATH
+timeout_s = 5.0
+poll_hz = 5.0        # live views; each poll is one SSH round trip
+
+# For "ck3m servo-rate": the motors stopped (#n k) and restarted (#n j/)
+# around a clock change, the Gate3 that is the clock master, the fastest the
+# real-time interrupt (PLCs, motion programs) may run, and the largest output
+# a motor may give the moment it restarts. The pass-through gives
+# Servo.Kp * ActPos, so with Kp = 1 its OUTENC must be near zero.
+motors = [1, 2, 3]
+clock_gate = 0
+rti_max_hz = 10000
+max_reclose_output = 100
+
+# For "profile": the motor passing each rig axis's OUTENC to its amplifier.
+# Before anything is driven, each driven axis's motor must be running with
+# Servo.Kp = 1 (a 1x pass-through), and the servo at least the open-loop
+# command rate. Motor 1 is x's pass-through; 2 and 3 run with Kp = 0 until
+# set up for y and z.
+axis_motors = { x = 1, y = 2, z = 3 }
+
+# Named groups for "ck3m read/watch/gui --group <name>".
+[watch]
+clocks = [
+    "Gate3[0].PhaseFreq",
+    "Gate3[0].ServoClockDiv",
+    "Sys.ServoPeriod",
+    "Sys.PhaseOverServoPeriod",
+    "CK3WECS[1].SerialEncCtrl",
+]
+servo = [
+    "Motor[1].Ctrl",
+    "Motor[1].Servo.Kp",
+    "Motor[1].Servo.Kvfb",
+    "Motor[1].Servo.Ki",
+    "Motor[1].MaxDac",
+    "Motor[1].pDac",
+    "Motor[1].pEnc",
+    "EncTable[1].pEnc",
+]
+# The pass-through itself: what each OUTENC reads as, and what goes out.
+passthrough = [
+    "CK3WECS[1].Chan[0].SerialEncDataA",
+    "CK3WECS[1].Chan[1].SerialEncDataA",
+    "CK3WECS[1].Chan[2].SerialEncDataA",
+    "Motor[1].ServoOut",
+    "Motor[2].ServoOut",
+    "Motor[3].ServoOut",
+    "Motor[1].AmpEna",
+    "Motor[2].AmpEna",
+    "Motor[3].AmpEna",
+]

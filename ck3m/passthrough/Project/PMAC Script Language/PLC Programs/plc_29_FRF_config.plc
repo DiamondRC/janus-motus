@@ -1,0 +1,59 @@
+// Motion Control PLC 29
+// FRF identification process
+// Author: Brett Sing Gen
+
+// PLC Config version numbers are set by a GitLab CI script and should be set to 999 while in development
+//PLC_CONFIG_29_VER_MAJ = 999
+//PLC_CONFIG_29_VER_MIN = 999
+
+//PLC_CONFIG_29_ID = 0
+
+// **** Configuration settings are found further down the file after the #define statements ****
+
+// **** Configuration settings and default values ****
+PLC29FRFState = 0
+PLC29FRFRun = 0
+PLC29RefStop = 0
+PLC29FRFnu = 3; // Number of inputs
+PLC29FRFny = 3; // Number of outputs
+
+// C USR FRF variables
+CUSRFRFRefOnly = 0 // For CL identification, only run the reference signal
+CUSRFRFSigOff = 1000 // Offset to beginning of the array
+CUSRFRFNp = 360000 // Number of points in a period
+CUSRFRFNPer = 1 // Number of periods per realisation
+CUSRFRFNr = 1 // Number of realisations of the excitation signal
+CUSRFRFNexp = 1 // Number of experiments
+
+PLC29FRFInNum(0) = 1;
+PLC29FRFInNum(1) = 2;
+PLC29FRFInNum(2) = 3;
+PLC29FRFInType(0) = 3;
+PLC29FRFInType(1) = 3;
+PLC29FRFInType(2) = 3;
+PLC29FRFOutNum(0) = 1;
+PLC29FRFOutNum(1) = 2;
+PLC29FRFOutNum(2) = 3;
+CUSRFRFRms(0) = 1;
+CUSRFRFRms(1) = 1;
+CUSRFRFRms(2) = 1;
+
+// MP 29
+MP29RefOnlyLoops = 30 // Number of loops for a reference only run
+MP29LoopCount = 0 // Number of completed loops for a reference only run
+
+// PLC 29 variables
+PLC29State = 0
+PLC29Stop = 0 // Stop and reset
+PLC29Coord = 1 // Coordinate system for FRF identification
+PLC29Mode = 0 // OL = 0 or CL = 1 test
+PLC29GatherStarted = 0 // Flag to show that the gather has been started
+PLC29RefSel = 0 // For selecting the reference signal with CL ID
+PLC29MoveSize = 10000 // Move size
+
+// **** Status variables - do not alter ****
+CUSRFRFPoint = 0 // Current point
+CUSRFRFPeriod = 0 // Current period
+CUSRFRFExp = 0 // Current experiment
+CUSRFRFReal = 0 // Current realisation
+CUSRFRFDelay = 0 // Delay for inbetween experiments

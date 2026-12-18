@@ -1,0 +1,44 @@
+{
+  "name": "tune_servo_y",
+  "session": "session_tune_y.json",
+  "references": {
+    "tracking": [
+      "drive_y",
+      "hold_y"
+    ],
+    "tripping": [
+      "line_+y_1.5mm_s",
+      "line_-y_3mm_s"
+    ]
+  },
+  "objective": "blend",
+  "agnostic": true,
+  "reference_nm": 100.0,
+  "plant": "../nn/plants/modal-20261210/model.npz",
+  "rest_counts": 600,
+  "sim": {
+    "seeds": 8,
+    "budget": 250,
+    "n_init": 64
+  },
+  "hardware": {
+    "budget": 40,
+    "envelope": 1.5,
+    "max_trips": 10,
+    "incumbent_repeats": 2
+  },
+  "plant_modes": [
+    {
+      "near_hz": 122.7,
+      "hz": 122.5591,
+      "zeta": 0.0001845,
+      "residues": {
+        "y,y": [
+          -1.25492,
+          -2.29048
+        ]
+      },
+      "source": "tune mode-id: open runs/session_y_first/20261215-141051/floor_end_idle.h5, closed hold_y rep2, rep3, floor_end (bo_y gains, runs/tune_servo_y/20261215-132234/gains.toml)"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "v14d-e1",
+ "method": "History controller (8 taps, stride 5) trained in the full trainer on the modal plant: session-style passes, ring and hold-ring (50-70 Hz) penalties, measured noise in training rollouts. Epoch 1 from v14c stage 47.",
+ "base": "v14c stage 47 (runs/frozen/deltabot_panda_10k_controller_ws_v14c_stage47.pth), from v14b, from v14a-start (v13t-stage46 + zero-weight history)",
+ "training_config": "nn-motion-control examples/deltabot/configs/controller_panda_10k_tcn_workspace_v14d.json",
+ "modal_plant": "modal-20261210 (nn-motion-control examples/deltabot/plants/modal-20261210)",
+ "safe_lo": [
+  -1286.0,
+  -2062.0,
+  -1336.0
+ ],
+ "safe_hi": [
+  1271.0,
+  1054.0,
+  1520.0
+ ],
+ "source_checkpoint": "examples/deltabot/runs/frozen/deltabot_panda_10k_controller_ws_v14d_e1.pth"
+}

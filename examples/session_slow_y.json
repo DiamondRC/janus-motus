@@ -1,0 +1,68 @@
+{
+  "name": "session_slow_y",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "out_dir": "runs",
+  "pid_axis": "y",
+  "controllers": [
+    "bo_y2"
+  ],
+  "pid_gains": {
+    "bo_y2": {
+      "_from": "tune sim runs/tune_servo_y/20261216-104349 (agnostic, screened, frozen), its best",
+      "KP_I": 0.02482411265,
+      "KV_I": 0.0,
+      "KI_I": 0.0004781484604,
+      "KD_I": 0.002014249563,
+      "KVFF_I": 0.09188511968,
+      "KAFF_I": 12.55700111,
+      "KPFF1_I": 0.001038342714,
+      "KPFF0_I": 0.0
+    }
+  },
+  "repeats": 3,
+  "noise_floor_s": 10,
+  "continue_on_trip": true,
+  "items": [
+    {
+      "name": "line_+y_25um_s",
+      "kind": "shape",
+      "axes": [
+        "y"
+      ],
+      "shape": {
+        "shape": "line",
+        "direction": "+y",
+        "length_um": 600,
+        "timing": "constant",
+        "speed_um_s": 25.0,
+        "max_accel_m_s2": 0.001,
+        "lead_speed_um_s": 25.0
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "line_-y_25um_s",
+      "kind": "shape",
+      "axes": [
+        "y"
+      ],
+      "shape": {
+        "shape": "line",
+        "direction": "-y",
+        "length_um": 600,
+        "timing": "constant",
+        "speed_um_s": 25.0,
+        "max_accel_m_s2": 0.001,
+        "lead_speed_um_s": 25.0
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+ "schema": 1,
+ "source_checkpoint": "runs/frozen/deltabot_panda_10k_controller_ws_v13t_stage46.pth",
+ "servo_rate_hz": 10000.0,
+ "axes": 3,
+ "fractions": {
+  "position": 10,
+  "taps": 12,
+  "coefficients": 20,
+  "inputs": 12,
+  "raw": 24,
+  "tanh": 24,
+  "output": 16,
+  "command": 8,
+  "hold_gain": 26
+ },
+ "widths": {
+  "inputs": 19,
+  "taps": 26,
+  "raw": 29,
+  "multipliers": 18,
+  "accumulator": 48,
+  "tanh": 26
+ },
+ "rounding": "half away from zero, saturating",
+ "error_memory": {
+  "decay": [
+   997436,
+   1031245,
+   1041609
+  ],
+  "gain": [
+   51140,
+   17331,
+   6967
+  ],
+  "integral_gain": 10486,
+  "integral_limit": 20480000
+ },
+ "error_clip": {
+  "scale_nm": 50000.0,
+  "to_unit": {
+   "mult": 85899,
+   "shift": 18
+  },
+  "from_unit": {
+   "mult": 100000,
+   "shift": 15
+  }
+ },
+ "inputs": {
+  "slots_per_axis": [
+   "velocity",
+   "reference_velocity",
+   "error",
+   "command_residual",
+   "leaky0",
+   "leaky1",
+   "leaky2",
+   "integral"
+  ],
+  "mean": [
+   0,
+   0,
+   0,
+   761,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   -8175,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3310,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mult": [
+   70615,
+   70615,
+   83886,
+   118129,
+   83886,
+   83886,
+   83886,
+   107374,
+   80097,
+   80097,
+   83886,
+   103003,
+   83886,
+   83886,
+   83886,
+   107374,
+   74201,
+   74201,
+   83886,
+   105973,
+   83886,
+   83886,
+   83886,
+   107374
+  ],
+  "shift": [
+   21,
+   21,
+   21,
+   21,
+   23,
+   23,
+   23,
+   29,
+   21,
+   21,
+   21,
+   21,
+   23,
+   23,
+   23,
+   29,
+   21,
+   21,
+   21,
+   21,
+   23,
+   23,
+   23,
+   29
+  ]
+ },
+ "layers": [
+  {
+   "inputs": 24,
+   "outputs": 128,
+   "weight_bits": 16,
+   "weights_file": "layer0_weights.mem",
+   "bias_bits": 48,
+   "bias_file": "layer0_bias.mem",
+   "requant": {
+    "mult": 85134,
+    "shift": 32
+   },
+   "activation": "relu",
+   "output_bits": 24,
+   "output_frac": null
+  },
+  {
+   "inputs": 128,
+   "outputs": 128,
+   "weight_bits": 16,
+   "weights_file": "layer1_weights.mem",
+   "bias_bits": 48,
+   "bias_file": "layer1_bias.mem",
+   "requant": {
+    "mult": 79912,
+    "shift": 32
+   },
+   "activation": "relu",
+   "output_bits": 24,
+   "output_frac": null
+  },
+  {
+   "inputs": 128,
+   "outputs": 3,
+   "weight_bits": 16,
+   "weights_file": "layer2_weights.mem",
+   "bias_bits": 48,
+   "bias_file": "layer2_bias.mem",
+   "requant": {
+    "mult": 101045,
+    "shift": 24
+   },
+   "activation": "none",
+   "output_bits": 29,
+   "output_frac": 24
+  }
+ ],
+ "integral_out": {
+  "mult": [
+   86821,
+   120990,
+   91463
+  ],
+  "shift": [
+   20,
+   21,
+   20
+  ]
+ },
+ "tanh": {
+  "segments": 1024,
+  "range": 8.0,
+  "values_file": "tanh_values.mem",
+  "slopes_file": "tanh_slopes.mem"
+ },
+ "hold_gain": [
+  [
+   62269,
+   355,
+   841
+  ],
+  [
+   -1224,
+   74841,
+   -124
+  ],
+  [
+   547,
+   1289,
+   69579
+  ]
+ ],
+ "safe_range_counts": {
+  "lo": [
+   -1286,
+   -2062,
+   -1336
+  ],
+  "hi": [
+   1271,
+   1054,
+   1520
+  ]
+ }
+}

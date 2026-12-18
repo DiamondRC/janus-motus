@@ -1,0 +1,127 @@
+{
+  "name": "session_y_first",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "out_dir": "runs",
+  "pid_axis": "y",
+  "controllers": [
+    "bo_y"
+  ],
+  "pid_gains": {
+    "bo_y": {
+      "_from": "tune sim runs/tune_servo_y/20261215-132234 (agnostic, frozen), its best",
+      "KP_I": 0.1790408194,
+      "KV_I": 0.0,
+      "KI_I": 0.02257874608,
+      "KD_I": 0.004704862833,
+      "KVFF_I": 2.682209015e-07,
+      "KAFF_I": 5.722045898e-06,
+      "KPFF1_I": 0.0,
+      "KPFF0_I": 0.0
+    }
+  },
+  "repeats": 3,
+  "noise_floor_s": 10,
+  "continue_on_trip": false,
+  "items": [
+    {
+      "name": "hold_y",
+      "kind": "hold",
+      "hold_s": 5.0,
+      "axes": [
+        "y"
+      ]
+    },
+    {
+      "name": "moves_10_y",
+      "kind": "moves",
+      "axes": [
+        "y"
+      ],
+      "moves": {
+        "waypoints_um": {
+          "y": [
+            0,
+            10,
+            0,
+            -10,
+            0
+          ]
+        },
+        "velocity_um_s": 50.0,
+        "acceleration_um_s2": 500.0,
+        "dwell_s": 0.5,
+        "hold_s": 0.5
+      }
+    },
+    {
+      "name": "moves_50_y",
+      "kind": "moves",
+      "axes": [
+        "y"
+      ],
+      "moves": {
+        "waypoints_um": {
+          "y": [
+            0,
+            50,
+            0,
+            -50,
+            0
+          ]
+        },
+        "velocity_um_s": 75.0,
+        "acceleration_um_s2": 300.0,
+        "dwell_s": 0.5,
+        "hold_s": 0.5
+      }
+    },
+    {
+      "name": "drive_y",
+      "drive": "drive_y.json",
+      "axes": [
+        "y"
+      ]
+    },
+    {
+      "name": "line_+y_1.5mm_s",
+      "kind": "shape",
+      "axes": [
+        "y"
+      ],
+      "shape": {
+        "shape": "line",
+        "direction": "+y",
+        "length_um": 600,
+        "timing": "constant",
+        "speed_um_s": 1500,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 1500
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "line_-y_3mm_s",
+      "kind": "shape",
+      "axes": [
+        "y"
+      ],
+      "shape": {
+        "shape": "line",
+        "direction": "-y",
+        "length_um": 600,
+        "timing": "constant",
+        "speed_um_s": 3000,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 1500
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    }
+  ]
+}

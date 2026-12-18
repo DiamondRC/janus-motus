@@ -1,0 +1,9 @@
+Sys.WpKey = $AAAAAAAA
+Gate3[0].PhaseFreq = 20000 // 20KHz
+// janus: the servo runs at the phase rate, 20 kHz, so the 1x pass-through
+// carries a 20 kHz command from the PandA to the amplifiers (was 1: 10 kHz).
+Gate3[0].ServoClockDiv = 0 // 20KHz
+Sys.ServoPeriod = 1000 * (Gate3[0].ServoClockDiv + 1) / Gate3[0].PhaseFreq;
+// janus: the real-time interrupt every second servo cycle (10 kHz), as
+// `janus-motus ck3m servo-rate 20000` set it live.
+Sys.RtIntPeriod = 1

@@ -6,6 +6,15 @@
         "source.organizeImports": "explicit"
     },
     "files.insertFinalNewline": true,
+    // build/ holds the framework, Vivado and Yocto trees: watching them uses
+    // up the host's inotify watches (65536 per user), which bitbake needs.
+    "files.watcherExclude": {
+        "**/build/**": true,
+        "**/info/**": true,
+    },
+    "search.exclude": {
+        "**/build/**": true,
+    },
     "[python]": {
         "editor.defaultFormatter": "charliermarsh.ruff",
     },

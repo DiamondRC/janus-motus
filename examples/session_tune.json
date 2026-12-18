@@ -1,0 +1,29 @@
+{
+  "name": "session_tune",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "out_dir": "runs",
+  "controllers": ["servo"],
+  "repeats": 1,
+  "noise_floor_s": 5,
+  "continue_on_trip": true,
+  "items": [
+    {"name": "drive", "drive": "drive.json"},
+    {"name": "trapezoid_a", "drive": "trapezoid_a.json"},
+    {"name": "hold", "kind": "hold", "hold_s": 1.0},
+    {
+      "name": "line_+x_1.5mm_s",
+      "kind": "shape",
+      "shape": {"shape": "line", "direction": "+x", "length_um": 600, "timing": "constant",
+                "speed_um_s": 1500, "max_accel_m_s2": 1.0, "lead_speed_um_s": 1500},
+      "guard": {"max_error_um": 20.0, "window_margin_um": 30.0}
+    },
+    {
+      "name": "line_-x_3mm_s",
+      "kind": "shape",
+      "shape": {"shape": "line", "direction": "-x", "length_um": 600, "timing": "constant",
+                "speed_um_s": 3000, "max_accel_m_s2": 1.0, "lead_speed_um_s": 1500},
+      "guard": {"max_error_um": 20.0, "window_margin_um": 30.0}
+    }
+  ]
+}

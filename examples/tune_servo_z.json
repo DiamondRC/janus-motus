@@ -1,0 +1,30 @@
+{
+  "name": "tune_servo_z",
+  "session": "session_tune_z.json",
+  "references": {
+    "tracking": [
+      "drive_z",
+      "hold_z"
+    ],
+    "tripping": [
+      "line_+z_1.5mm_s",
+      "line_-z_3mm_s"
+    ]
+  },
+  "objective": "blend",
+  "agnostic": true,
+  "reference_nm": 100.0,
+  "plant": "../nn/plants/modal-20261210/model.npz",
+  "rest_counts": 980,
+  "sim": {
+    "seeds": 8,
+    "budget": 250,
+    "n_init": 64
+  },
+  "hardware": {
+    "budget": 40,
+    "envelope": 1.5,
+    "max_trips": 10,
+    "incumbent_repeats": 2
+  }
+}

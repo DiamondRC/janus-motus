@@ -1,0 +1,20 @@
+{
+  "name": "level_500",
+  "rig": "rig.toml",
+  "out_dir": "runs",
+  "axes": [
+    "x"
+  ],
+  "multisine": {
+    "f_start": 4000.0,
+    "f_end": 5600.0,
+    "lines_per_octave": 32,
+    "period": 1.0,
+    "amplitude_fraction": 1.0,
+    "periods": 80,
+    "settle_periods": 2,
+    "pre_emphasis_db_oct": 12.0,
+    "pre_emphasis_pivot": 4800.0,
+    "envelope_counts": 500.0
+  }
+}

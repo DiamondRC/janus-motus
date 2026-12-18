@@ -1,0 +1,117 @@
+# Where each file of janus's PandA modules comes from.
+#
+# fpga/modules/<module>/ is what janus builds into images. Files listed under
+# a module are copied from the upstream repo by `janus-motus image sync`
+# (upstream/<from> -> modules/<module>/<to>, 'to' defaulting to hdl/<name>),
+# then this image's settings ('overrides') are applied to the copies. Files a
+# module has that are not listed here are janus's own (brett_pid, lqr's
+# generated block.ini): sync leaves them alone. `image sync --check` reports
+# any copy that has drifted from upstream.
+#
+# Vivado compiles every module's hdl into one library, so each shared package
+# lives once, in lqr (which every janus image carries for the LQR bridge).
+
+[upstream]
+name = "vhdl-panda-motion-controllers"
+# A local checkout; `image sync --from <path>` overrides it.
+path = "info/vhdl-panda-motion-controllers"
+
+[modules.lqr]
+files = [
+    # Board and global packages, shared by every module.
+    "src/boards/panda1/panda_consts.vhd",
+    "src/boards/panda1/panda_dsp.vhd",
+    "src/global/global_subtypes.vhd",
+    "src/global/num_utils.vhd",
+    "src/global/fp_utils.vhd",
+    "src/global/cost_utils.vhd",
+    "src/global/seq_divider.vhd",
+    # The matrix engine (LQR and NN) and the counts-to-nm conditioning.
+    "src/matrix_engine/matrix_consts.vhd",
+    "src/matrix_engine/mac_utils.vhd",
+    "src/matrix_engine/bram_store.vhd",
+    "src/matrix_engine/bram_buffer.vhd",
+    "src/matrix_engine/mac_lane.vhd",
+    "src/matrix_engine/mac_core.vhd",
+    "src/matrix_engine/mac_engine.vhd",
+    "src/matrix_engine/mac_array.vhd",
+    "src/conditioning/cond_consts.vhd",
+    "src/conditioning/cond_input.vhd",
+    "src/conditioning/nm_conversion.vhd",
+    "src/conditioning/servo_div.vhd",
+    # The LQR and its state export.
+    "src/lqr/export_status_reg.vhd",
+    "src/lqr/lqr_consts.vhd",
+    "src/lqr/lqr.vhd",
+    "src/lqr/lqr_top.vhd",
+    "src/lqr/state_export/acp_write_master.vhd",
+    "src/lqr/state_export/state_abi.vhd",
+    "src/lqr/state_export/state_export.vhd",
+    "src/lqr/a3_m3_vel_prev_uprev_sp2_aff_exp/lqr_block.vhd",
+]
+
+[[modules.lqr.overrides]]
+# The LQR's outputs drive the encoder outputs at full port width, as the
+# PID's do (built that way since 0.1.0).
+file = "hdl/lqr_consts.vhd"
+pattern = 'constant O_I : natural := \d+;'
+replace = "constant O_I : natural := 32; -- full panda_port width (janus)"
+
+[modules.servo_pid]
+files = [
+    { from = "configs/servo_pid.block.ini", to = "servo_pid.block.ini" },
+    "src/pids/pid/pid_types.vhd",
+    "src/pids/pid/pid_formats.vhd",
+    "src/pids/pid/pid_ff_types.vhd",
+    "src/pids/pid/pid_consts.vhd",
+    "src/pids/pid/pid_timing.vhd",
+    "src/pids/pid/pid_core.vhd",
+    "src/pids/pid/pid_ff.vhd",
+    "src/pids/pid/servo_pid.vhd",
+]
+
+# The integral gate is left at the rewrite's own GATE_ALWAYS (integrate
+# through holds). 0.2.0 overrode it to the reference PID's GATE_MOVING for a like-for-like
+# comparison, which froze a -217 nm offset on the holds (docs/pid.md); 0.2.1
+# tests the rewrite's default. The deltabot feedforward stays the reference PID's.
+[[modules.servo_pid.overrides]]
+# The reference PID's feedforward (velocity, acceleration, position terms).
+file = "hdl/pid_consts.vhd"
+pattern = 'PID_FEEDFORWARD : pid_ff_kind := \w+;'
+replace = "PID_FEEDFORWARD : pid_ff_kind := FF_DELTABOT; -- the reference PID's (janus)"
+
+[modules.nn]
+# The controller's code. The network itself (nn_consts.vhd and the .mem
+# weights) comes from the nn/ library at `image stage --nn <name>`.
+files = [
+    { from = "configs/nn.block.ini", to = "nn.block.ini" },
+    "src/nn/nn_report.vhd",
+    "src/nn/nn_act_types.vhd",
+    "src/nn/nn_types.vhd",
+    "src/nn/nn_scale_pipe.vhd",
+    "src/nn/nn_pwl.vhd",
+    "src/nn/nn_features.vhd",
+    "src/nn/nn_error_memory.vhd",
+    "src/nn/nn_normalise.vhd",
+    "src/nn/nn_dense.vhd",
+    "src/nn/nn_relu.vhd",
+    "src/nn/nn_activation.vhd",
+    "src/nn/nn_mlp.vhd",
+    "src/nn/nn_denormalise.vhd",
+    "src/nn/nn_network.vhd",
+    "src/nn/nn_output.vhd",
+    "src/nn/nn_weight_loader.vhd",
+    "src/nn/nn_history.vhd",
+    "src/nn/nn_controller.vhd",
+    "src/nn/nn_paths.vhd",
+    "src/nn/nn_block.vhd",
+]
+
+[modules.sim]
+# Not a PandA module: the simulation-only Xilinx primitive models the
+# `image check` GHDL compile needs (Vivado has the real ones). Never staged.
+files = [
+    { from = "tb/sim_models/unisim/vcomponents.vhd", to = "unisim/vcomponents.vhd" },
+    { from = "tb/sim_models/unisim/dsp48e1.vhd", to = "unisim/dsp48e1.vhd" },
+    { from = "tb/sim_models/unisim/dsp48e2.vhd", to = "unisim/dsp48e2.vhd" },
+]

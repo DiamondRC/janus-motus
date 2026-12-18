@@ -1,0 +1,12 @@
+{
+  "name": "nn_shadow_live",
+  "rig": "rig.toml",
+  "controller": "v13t-band200",
+  "out_dir": "runs",
+  "mode": "live",
+  "duration_s": 2.0,
+  "amplitude": [2000, 1500, 1000],
+  "frequency_hz": [3.0, 5.0, 7.0],
+  "step": [1000, -800, 600],
+  "max_slips_per_1000": 5.0
+}

@@ -5,6 +5,32 @@ FROM ghcr.io/diamondlightsource/ubuntu-devcontainer:noble AS developer
 # Add any system dependencies for the developer/build environment here
 RUN apt-get update -y && apt-get install -y --no-install-recommends \
     graphviz \
+    jq \
+    libgl1 \
+    libegl1 \
+    libdbus-1-3 \
+    libfontconfig1 \
+    libx11-xcb1 \
+    libxkbcommon-x11-0 \
+    libxcb-cursor0 \
+    libxcb-icccm4 \
+    libxcb-image0 \
+    libxcb-keysyms1 \
+    libxcb-randr0 \
+    libxcb-render-util0 \
+    libxcb-shape0 \
+    libxcb-sync1 \
+    libxcb-util1 \
+    libxcb-xfixes0 \
+    libxcb-xkb1 \
+    && apt-get dist-clean
+
+# GHDL for simulating the PandA controller blocks (vhdl-panda-motion-controllers):
+# the GCC back end, which has VPI for cocotb. Noble's ghdl-llvm is linked against
+# a libLLVM name the release does not ship, so it does not run.
+RUN apt-get update -y && apt-get install -y --no-install-recommends \
+    ghdl-gcc \
+    zlib1g-dev \
     && apt-get dist-clean
 
 # The build stage installs the context into the venv

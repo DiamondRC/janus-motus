@@ -1,0 +1,18 @@
+{
+ "name": "v13t-band-h125",
+ "method": "v13t-band200 continued 125 steps with 10x hold weight, lr 1e-5",
+ "base": "v13t-stage46 (runs/frozen/deltabot_panda_10k_controller_ws_v13t_stage46.pth)",
+ "training_config": "nn-motion-control examples/deltabot/configs/controller_panda_10k_tcn_workspace_v13t.json (v13t); fine-tune settings in scratchpad scripts",
+ "modal_plant": "modal-20261210 (nn-motion-control examples/deltabot/plants/modal-20261210)",
+ "safe_lo": [
+  -1286.0,
+  -2062.0,
+  -1336.0
+ ],
+ "safe_hi": [
+  1271.0,
+  1054.0,
+  1520.0
+ ],
+ "source_checkpoint": "examples/deltabot/runs/frozen/deltabot_panda_10k_controller_ws_v13t_band_h125.pth"
+}

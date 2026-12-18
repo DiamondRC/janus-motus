@@ -1,0 +1,137 @@
+{
+  "name": "session_z_eng",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "out_dir": "runs",
+  "pid_axis": "z",
+  "controllers": [
+    "eng_A",
+    "eng_B"
+  ],
+  "pid_gains": {
+    "eng_A": {
+      "KP_I": 0.2,
+      "KV_I": 0.5,
+      "KI_I": 0.0002,
+      "KD_I": 0.0,
+      "KVFF_I": 1.0,
+      "KAFF_I": 2000.0,
+      "KPFF0_I": 0.0,
+      "KPFF1_I": 0.00114
+    },
+    "eng_B": {
+      "KP_I": 0.2,
+      "KV_I": 0.5,
+      "KI_I": 0.0002,
+      "KD_I": 0.0,
+      "KVFF_I": 2.0,
+      "KAFF_I": 0.0,
+      "KPFF0_I": 0.0,
+      "KPFF1_I": 0.0011
+    }
+  },
+  "repeats": 3,
+  "noise_floor_s": 10,
+  "continue_on_trip": false,
+  "items": [
+    {
+      "name": "hold_z",
+      "kind": "hold",
+      "hold_s": 5.0,
+      "axes": [
+        "z"
+      ]
+    },
+    {
+      "name": "moves_10_z",
+      "kind": "moves",
+      "axes": [
+        "z"
+      ],
+      "moves": {
+        "waypoints_um": {
+          "z": [
+            0,
+            10,
+            0,
+            -10,
+            0
+          ]
+        },
+        "velocity_um_s": 50.0,
+        "acceleration_um_s2": 500.0,
+        "dwell_s": 0.5,
+        "hold_s": 0.5
+      }
+    },
+    {
+      "name": "moves_50_z",
+      "kind": "moves",
+      "axes": [
+        "z"
+      ],
+      "moves": {
+        "waypoints_um": {
+          "z": [
+            0,
+            50,
+            0,
+            -50,
+            0
+          ]
+        },
+        "velocity_um_s": 75.0,
+        "acceleration_um_s2": 300.0,
+        "dwell_s": 0.5,
+        "hold_s": 0.5
+      }
+    },
+    {
+      "name": "drive_z",
+      "drive": "drive_z.json",
+      "axes": [
+        "z"
+      ]
+    },
+    {
+      "name": "line_+z_1.5mm_s",
+      "kind": "shape",
+      "axes": [
+        "z"
+      ],
+      "shape": {
+        "shape": "line",
+        "direction": "+z",
+        "length_um": 600,
+        "timing": "constant",
+        "speed_um_s": 1500,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 1500
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    },
+    {
+      "name": "line_-z_3mm_s",
+      "kind": "shape",
+      "axes": [
+        "z"
+      ],
+      "shape": {
+        "shape": "line",
+        "direction": "-z",
+        "length_um": 600,
+        "timing": "constant",
+        "speed_um_s": 3000,
+        "max_accel_m_s2": 1.0,
+        "lead_speed_um_s": 1500
+      },
+      "guard": {
+        "max_error_um": 20.0,
+        "window_margin_um": 30.0
+      }
+    }
+  ]
+}

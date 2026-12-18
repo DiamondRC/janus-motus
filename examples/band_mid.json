@@ -1,0 +1,19 @@
+{
+  "name": "band_mid",
+  "rig": "rig.toml",
+  "out_dir": "runs",
+  "axes": [
+    "x"
+  ],
+  "multisine": {
+    "f_start": 900.0,
+    "f_end": 5500.0,
+    "lines_per_octave": 16,
+    "period": 1.0,
+    "amplitude_fraction": 1.0,
+    "periods": 80,
+    "settle_periods": 2,
+    "pre_emphasis_db_oct": 9.0,
+    "pre_emphasis_pivot": 900.0
+  }
+}

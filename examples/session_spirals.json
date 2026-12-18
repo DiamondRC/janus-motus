@@ -1,0 +1,36 @@
+{
+  "name": "session_spirals",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "out_dir": "runs",
+  "controllers": ["nn", "servo"],
+  "nn_controller": "v13t-band200",
+  "repeats": 3,
+  "noise_floor_s": 10,
+  "continue_on_trip": true,
+  "items": [
+    {
+      "name": "spiral_50_x", "kind": "shape", "axes": ["x"],
+      "shape": {"shape": "spiral", "winds": 10, "radius_um": 25, "peak_speed_um_s": 1000},
+      "guard": {"max_error_um": 20.0, "window_margin_um": 20.0}
+    },
+    {
+      "name": "spiral_50", "kind": "shape", "axes": ["x", "y"], "controllers": ["nn"],
+      "shape": {"shape": "spiral", "winds": 10, "radius_um": 25, "peak_speed_um_s": 1000},
+      "guard": {"max_error_um": 20.0, "window_margin_um": 20.0}
+    },
+    {
+      "name": "cone", "kind": "shape", "axes": ["x", "y", "z"], "controllers": ["nn"],
+      "shape": {"shape": "cone", "winds": 20, "base_radius_um": 100, "height_um": 150,
+                "tilt_deg": 30, "peak_speed_um_s": 2000},
+      "guard": {"max_error_um": 20.0, "window_margin_um": 30.0}
+    },
+    {
+      "name": "spiral_stage", "kind": "shape", "axes": ["x", "y"], "controllers": ["nn"],
+      "repeats": 1,
+      "shape": {"shape": "spiral", "winds": 10, "span": "stage", "edge_fraction": 0.2,
+                "peak_speed_um_s": 5000, "lead_speed_um_s": 500},
+      "guard": {"max_error_um": 50.0, "window_margin_um": 50.0}
+    }
+  ]
+}

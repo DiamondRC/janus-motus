@@ -1,0 +1,51 @@
+# How janus builds PandA images (janus-motus image ...).
+#
+# The FPGA framework (PandABlocks-FPGA, as forked in panda-bridge) is pinned
+# here and fetched into the build directory; janus's own modules (fpga/modules)
+# and app (fpga/apps) are laid over it, with the chosen network from nn/.
+# Vivado and the Yocto image build (kas-container) run on the host, where the
+# tools are; staging, checks and flashing run anywhere (the devcontainer).
+# Paths are relative to the janus checkout, so the host and the devcontainer
+# (which mounts the same files elsewhere) agree.
+
+build_dir = "build"
+app = "pandabox-lqr"          # fpga/apps/<app>.app.ini; the image package keeps this name
+version = "0.2.4"             # GIT_VERSION of the next bitstream: *IDN? proves the flash took
+
+[framework]
+url = "https://github.com/DiamondRC/panda-bridge"
+commit = "6675dcc71e43ba4e6c94278a346bb9eafa1916cd"
+subdir = "panda-fpga"
+
+[vivado]
+version = "2023.2"
+settings = "/dls_sw/FPGA/Xilinx/Vivado/2023.2/settings64.sh"   # on the build host
+
+[implementation]
+# Vivado directives janus puts into the framework's build_top.tcl at
+# `image stage` (the framework itself runs every step at its defaults). 0.2.0
+# fills 96% of the slices and missed 125 MHz by 0.3-0.4 ns on a different set
+# of paths each run at the defaults (2026-12-08). Empty strings restore a
+# default; post_route_phys_opt = "" drops that step.
+place = "Explore"
+phys_opt = "Explore"
+route = "Explore"
+post_route_phys_opt = "AggressiveExplore"
+
+[yocto]
+kas_image_version = "4.8"
+# Shared Yocto caches on the build host: reused by every build, which saves
+# hours of fetching and rebuilding.
+dl_dir = "/scratch/fye77278/panda-yocto-cache/downloads"
+sstate_dir = "/scratch/fye77278/panda-yocto-cache/sstate"
+
+[panda]
+address = "bl99p-mo-panda-03"
+user = "root"
+
+# Register bases janus (and the server's LQR bridge) address blocks by:
+# `image check` refuses an app that moves any of them.
+[bases]
+LQR = 22
+SERVO_PID = 23
+NN = 24

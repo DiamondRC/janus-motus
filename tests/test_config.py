@@ -1,8 +1,10 @@
 from pathlib import Path
 
 import pytest
+
 from janus_motus.config import ExperimentConfig
 from janus_motus.rig import RigSpec
+from rigs import CONFIGS
 
 RIG_TOML = """
 name = "testrig"
@@ -58,10 +60,64 @@ def test_experiment_resolves_rig_relative_to_config(tmp_path: Path):
     assert config.rig.name == "testrig"
     assert config.axes == ("x",)
     assert config.record_dir() == (tmp_path / "runs" / "recon_x")
-    assert config.multisine.lines == 150
+    assert config.require_multisine().lines == 150
 
 
 def test_unknown_axis_is_rejected(tmp_path: Path):
     bad = EXPERIMENT.replace('"axes": ["x"]', '"axes": ["w"]')
     with pytest.raises(ValueError, match="not in the rig"):
         ExperimentConfig.from_json(_write(tmp_path, bad))
+
+
+def test_the_shipped_trapezoid_a_config_parses_as_moves():
+    from janus_motus.trajectory import MoveSpec
+
+    config = ExperimentConfig.from_json(CONFIGS / "trapezoid_a.json")
+    spec = config.require_trajectory()
+
+    assert isinstance(spec, MoveSpec)
+    assert spec.waypoints == (0.0, 5e5, 0.0, -5e5, 0.0)
+    assert (spec.velocity, spec.acceleration, spec.dwell) == (75_000.0, 150_000.0, 0.5)
+
+
+def test_an_unknown_trajectory_shape_is_rejected(tmp_path: Path):
+    bad = EXPERIMENT.replace(
+        '"axes": ["x"],', '"axes": ["x"], "trajectory": {"shape": "spiral"},'
+    )
+    with pytest.raises(ValueError, match="Unknown trajectory shape"):
+        ExperimentConfig.from_json(_write(tmp_path, bad))
+
+
+def test_capture_rate_can_be_overridden_per_run():
+    config = ExperimentConfig.from_json(CONFIGS / "trapezoid_a.json")
+
+    slower = config.with_capture_rate(10_000.0)
+
+    assert slower.rig.sample_rate_hz == 10_000.0
+    assert config.rig.sample_rate_hz == 20_000.0  # the original is untouched
+    with pytest.raises(ValueError, match="positive"):
+        config.with_capture_rate(0.0)
+
+
+def test_a_multisine_takes_lines_or_lines_per_octave_not_both():
+    from typing import Any
+
+    import pytest
+
+    from janus_motus.config import MultisineSpec
+
+    common: dict[str, Any] = {
+        "f_start": 900.0,
+        "f_end": 5500.0,
+        "period": 1.0,
+        "amplitude_fraction": 1.0,
+        "periods": 4,
+        "settle_periods": 1,
+        "pre_emphasis_db_oct": 0.0,
+        "pre_emphasis_pivot": 1.0,
+    }
+    graded = MultisineSpec(lines=0, lines_per_octave=16, **common)
+    assert graded.line_freqs()[0] >= 900.0 and graded.line_freqs()[-1] <= 5500.0
+    for lines, per_octave in ((40, 16.0), (0, 0.0)):
+        with pytest.raises(ValueError, match="exactly one"):
+            MultisineSpec(lines=lines, lines_per_octave=per_octave, **common)

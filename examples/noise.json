@@ -1,0 +1,5 @@
+{
+  "name": "noise",
+  "rig": "rig.toml",
+  "out_dir": "runs"
+}

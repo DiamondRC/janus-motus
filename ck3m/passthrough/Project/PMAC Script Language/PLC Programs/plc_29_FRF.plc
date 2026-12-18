@@ -1,0 +1,409 @@
+// Motion Control PLC 29
+// FRF identification process
+// Author: Brett Sing Gen
+
+// *****    This file should not be modified.    *****
+//
+//
+// ***************************************************
+
+// PLC version numbers are set by a GitLab CI script and should be set to 999 while in development
+//PLC_29_VER_MAJ = 999
+//PLC_29_VER_MIN = 999
+
+//PLC_29_ID = 0
+
+// Global variables used in C User-Writtern Servo Routine (C USR) FRF, Motion Program (MP) 29 and PLC 29.
+#define PLC29FRFState		P2900 // C USR FRF and PLC 29
+#ifndef PLC29FRFRun
+	#define PLC29FRFRun		P2901 // All
+#endif
+#ifndef PLC29FRFAxis
+	#define PLC29FRFAxis	P2902 // All
+#endif
+#ifndef PLC29RefStop
+	#define PLC29RefStop	P2903 // MP 29
+#endif
+#ifndef CUSRFRFRefOnly
+	#define CUSRFRFRefOnly	P2904 // For CL identification, only run the reference signal
+#endif
+// C USR FRF variables
+#define CUSRFRFPoint		P2905 // Current point
+#define CUSRFRFPeriod		P2906 // Current period
+#define CUSRFRFExp			P2907 // Current experiment
+#define CUSRFRFReal			P2908 // Current realisation
+
+#define CUSRFRFNp			P2909 // Number of points in a period
+#define CUSRFRFNPer			P2910 // Number of periods per realisation
+#define CUSRFRFNexp			P2911 // Number of experiments per realisation
+#define CUSRFRFNr			P2912 // Number of realisations of the excitation signal
+//#define CUSRFRFRms			P2913 // For scaling the rms of the excitation signal
+
+#define CUSRFRFDelay		P2914 // Counter used for a delay between experiments
+#define CUSRFRFSigOff		P2915 // Offset to start of Sys.Ddata[], where the excitation signal is stored
+
+global CUSRFRFCompOffset(8) // Original compensation values storage
+global CUSRFRFIndex(8) // Memory locations for signals to different actuators or amplifiers
+global CUSRFRFRms(8) // Scaling for each input
+
+// MP 29
+#ifndef MP29RefOnlyLoops
+	#define MP29RefOnlyLoops	P2919 // Number of loops for a reference only run
+#endif
+#ifndef MP29LoopCount
+	#define MP29LoopCount		P2920 // Loop counter for a reference only run
+#endif
+// PLC 29 variables
+#define PLC29State			P2921
+#define PLC29Stop			P2922 // Stop and reset
+#define PLC29SecEncAxis		P2923 // Primary or secondary axis to watch - extra encoder
+#define PLC29Coord			P2924 // Coordinate system for FRF identification
+#define PLC29Mode			P2925 // OL = 0 or CL = 1 test
+#define PLC29GatherStarted	P2926 // Flag to show that the gather has been started
+#define PLC29RefSel			P2927 // For selecting the reference signal with CL ID
+#define PLC29MoveSize		P2928 // Move size
+
+#define PLC29FRFnu			P2929 // Number of inputs
+#define PLC29FRFny			P2930 // Number of outputs
+
+// Global arrays start at 0
+global PLC29FRFInNum(8)		// Array to store the axis number for the actuator
+global PLC29FRFInType(8)	// Array to store the type of actuator - dictates what variables to gather
+global PLC29FRFOutNum(8)	// Array to store the axis number for the output sensor
+
+#define PLC29GatherItemsNum	P2931 // Number of gathered items
+
+#define PLC_29_FRF_ID 29
+open plc PLC_29_FRF_ID
+local InAxisNum
+local OutAxisNum
+local AxisNum
+
+local TotalPoints
+local CurPoint
+local Progress
+local ProgressIndicator
+
+local cardNum
+local chanNum
+
+local gatherIndex
+
+local ind = 0;
+
+if (PLC29Stop) {
+	if (PLC29State != 0) {
+		if (PLC29FRFRun == 1) {
+			PLC29FRFRun = 0
+			PLC29RefStop = 1
+		}
+        
+		if (Gather.Enable != 0) {
+			Gather.Enable = 0
+		}
+		
+		InAxisNum = 0
+		while (InAxisNum < PLC29FRFnu) {
+			AxisNum = PLC29FRFInNum(InAxisNum)
+			Motor[AxisNum].CompDac = 0
+			Ldata.motor = AxisNum
+			kill
+			InAxisNum = InAxisNum +1 
+		}
+        
+		PLC29State = 0
+
+		Motor[0].ServoCtrl = 0
+
+		enable plc 3; // Enable the startup PLC
+		disable plc 29
+    }
+	PLC29Stop = 0
+}
+
+switch (PLC29State) {
+case 0:
+	
+	// Setup the gather arrays in the user memory
+	ind = 13107200; // Start gather buffers at at 100 MB + 8 bytes
+	Gather.UserBufStart = Sys.Ddata[ind].a // Offset by 100 MB
+	Gather.UserBufSize = 131072000 // 32-bit words = 400 MB
+	Gather.Period = 1
+	Gather.PhaseUserBufStart = Sys.Ddata[ind].a // Offset by 100 MB
+	Gather.PhaseUserBufSize = 131072000 // 32-bit words = 400 MB
+	Gather.PhasePeriod = 1
+	Gather.Enable = 0
+	
+	Motor[0].ServoCtrl = 1 // Enable the servo control for the virtual axis 0
+	Motor[0].Ctrl = UserAlgo.ServoCtrlAddr[0] // Ensure that the first C USR (FRF) is assigned to virtual axis 0 
+
+	Sys.CdTimer[29] = 100
+	while (Sys.CdTimer[29] > 0) {}
+	
+	if (Motor[0].Ctrl != UserAlgo.ServoCtrlAddr[0]) {
+		send0,"The CUSR FRF is not assigned.\n"
+		sendall
+		PLC29Stop = 1
+	}
+	if (Motor[0].ServoCtrl != 1) {
+		send0,"The servo control for the virtual axis is not enabled.\n"
+		sendall
+		PLC29Stop = 1
+	}
+	
+	TotalPoints = 0
+	CurPoint = 0
+	Progress = 0
+	ProgressIndicator = 10
+	
+	PLC29State = 1
+	break
+case 1:	
+	if (Gather.Enable == 0) {
+		PLC29State = 2
+	}
+	break
+case 2:
+	gatherIndex = 0
+	Gather.Addr[gatherIndex] = Sys.ServoCount.a
+	Gather.Type[gatherIndex] = 0
+	
+	InAxisNum = 0
+	while (InAxisNum < PLC29FRFnu) {
+		AxisNum = PLC29FRFInNum(InAxisNum)
+		if (AxisNum < 5) {
+			cardNum = 0
+			chanNum = AxisNum - 1
+		} else {
+			cardNum = 1
+			chanNum = AxisNum - 5
+		}
+	
+		if (PLC29FRFInType(InAxisNum) == 0) { 			// Stepper motor
+			gatherIndex++
+			Gather.Addr[gatherIndex] = Motor[AxisNum].IdCmd.a
+			Gather.Type[gatherIndex] = 4
+			gatherIndex++
+			Gather.Addr[gatherIndex] = Motor[AxisNum].IdMeas.a
+			Gather.Type[gatherIndex] = 4
+			gatherIndex++
+			Gather.Addr[gatherIndex] = Motor[AxisNum].IqCmd.a
+			Gather.Type[gatherIndex] = 4
+			gatherIndex++
+			Gather.Addr[gatherIndex] = Motor[AxisNum].IqMeas.a
+			Gather.Type[gatherIndex] = 4
+		} else if (PLC29FRFInType(InAxisNum) == 1) { 	// Brushless and DC
+			gatherIndex++
+			Gather.Addr[gatherIndex] = Motor[AxisNum].IqCmd.a
+			Gather.Type[gatherIndex] = 4
+			gatherIndex++
+			Gather.Addr[gatherIndex] = Motor[AxisNum].IqMeas.a
+			Gather.Type[gatherIndex] = 4
+		} else if (PLC29FRFInType(InAxisNum) == 2) { 	// PFM
+		} else {										// External amplifier
+			gatherIndex++
+			Gather.Addr[gatherIndex] = Motor[AxisNum].CompDac.a
+			Gather.Type[gatherIndex] = 5
+			gatherIndex++
+			Gather.Addr[gatherIndex] = Gate3[cardNum].Chan[chanNum].Dac[0].a // True DAC output register for phase A. Shared with Gather.Addr[3] = Gate3[0].Chan[0].Pwm[0].a
+			Gather.Type[gatherIndex] = 1
+		}
+
+		InAxisNum = InAxisNum + 1
+	}
+	
+	OutAxisNum = 0
+	while (OutAxisNum < PLC29FRFny) {
+		AxisNum = PLC29FRFOutNum(OutAxisNum)
+		gatherIndex++
+		Gather.Addr[gatherIndex] = Motor[AxisNum].ActPos.a
+		Gather.Type[gatherIndex] = 5	
+		OutAxisNum++
+	}
+	PLC29GatherItemsNum = gatherIndex
+	Gather.Items = gatherIndex + 1
+	Gather.Period = 1
+	Gather.Enable = 1
+	PLC29GatherStarted = 0
+	
+	InAxisNum = 0
+	AxisNum = PLC29FRFInNum(InAxisNum)
+	Ldata.Motor = AxisNum
+	Ldata.Coord = PLC29Coord
+	
+	Sys.CdTimer[29] = 100
+	while (Sys.CdTimer[29] > 0) {}
+
+	PLC29State = 3;
+	break;
+case 3:
+	if (Gather.Enable == 1) {
+		Gather.Enable = 0
+		Sys.CdTimer[29] = 100
+		while (Sys.CdTimer[29] > 0) {}
+		PLC29State = 4
+	}
+	break
+case 4:
+	if (Gather.Enable == 0) {
+		Gather.MaxSamples = 1e10 // A large number to avoid it stopping partway
+		Gather.Enable = 2
+		
+		Sys.CdTimer[29] = 100
+		while (Sys.CdTimer[29] > 0) {}
+		
+		PLC29State = 5
+	}
+	break
+case 5:
+	if (Gather.Enable == 2) {
+		Gather.Enable = 0
+		
+		Sys.CdTimer[29] = 100
+		while (Sys.CdTimer[29] > 0) {}
+		
+		PLC29State = 6
+	}
+	break
+case 6:
+	if (Gather.Enable == 0) {
+		Gather.Enable = 1
+
+		Sys.CdTimer[29] = 100
+		while (Sys.CdTimer[29] > 0) {}
+		
+		Gather.Enable = 0
+		PLC29State = 7
+	}
+	break
+case 7:
+	if (Gather.Enable == 0) {
+		send0,"Start the gathering program and set PLC29GatherStarted = 1\n";
+		sendall
+		PLC29State = 8
+	}
+	break
+case 8:
+	if (PLC29GatherStarted == 1) {
+		send0,"Thank you\n";
+		sendall
+		PLC29State = 9
+	}
+	break
+case 9:
+	PLC29RefStop = 0;
+	InAxisNum = 0
+	while (InAxisNum < PLC29FRFnu) {
+		AxisNum = PLC29FRFInNum(InAxisNum)
+		Motor[AxisNum].CompDac = 0
+		Ldata.motor = AxisNum
+		kill
+		InAxisNum++
+	}
+	// Disable other PLCs
+	disable plc 4..10
+	// Enable the amplifier
+	if (PLC29Mode == 0) { // OL identification
+		//cout:0; 
+		// TODO: Implement OL identification, using the injection method but by making all the controller gains 0
+		
+		InAxisNum = 0
+		while (InAxisNum < PLC29FRFnu) {
+			AxisNum = PLC29FRFInNum(InAxisNum)
+			Motor[AxisNum].Servo.Kp = 0.0 
+			
+			Sys.CdTimer[29] = 50
+			while (Sys.CdTimer[29] > 0) {}
+			
+			Ldata.motor = AxisNum
+			jog/
+			InAxisNum++
+		}	
+		
+	} else { // CL identification
+		if (PLC29RefSel == 1) { // Sine motion at 1 [Hz]
+			
+			if (PLC29FRFnu == 1) { // SISO CL identification
+			
+				AxisNum = PLC29FRFInNum(0)
+				
+				// Check to ensure the command is correct
+				send0,"&%u #%u->%uX\n",PLC29Coord,PLC29FRFAxis,PLC29MoveSize
+				sendall
+				
+				Ldata.CmdCount = 0; // Set so can look for command execution
+				cmd"undefine all"; // Clear all axis coordinate definitions
+				cmd"&%u #%u->%uX",PLC29Coord,AxisNum,PLC29MoveSize
+				sendallcmds // Force commands from buffer
+				while (Ldata.CmdCount < 2) {} // Wait for command to execute
+				if (Ldata.CmdStatus < 0) { // Error executing the command
+
+					send0,"Error with sending the command:\n";
+					send0,"&%u #%u->%uX\n",PLC29Coord,AxisNum,PLC29MoveSize
+					sendall
+
+					PLC29Stop = 1
+				} else {
+					Ldata.motor = AxisNum
+					jog/;
+					Ldata.Coord = PLC29Coord
+					begin:29 // Point to the beginning of the reference motion program
+					run; // Run the reference motion program
+				}	
+			
+			} else {	// MIMO CL identification
+				// TODO: Implement MIMO reference motion
+			}
+		} else if (PLC29RefSel == 0) { // Stay in the same position
+			InAxisNum = 0
+			while (InAxisNum < PLC29FRFnu) {
+				AxisNum = PLC29FRFInNum(InAxisNum)			
+				Ldata.motor = AxisNum
+				jog/
+				InAxisNum++
+			}	
+		}
+		// TODO: Implement other reference motions for other values of PLC29RefSel.
+	}
+	if (PLC29FRFState == 0) {
+		TotalPoints = CUSRFRFNPer * CUSRFRFNr * CUSRFRFNexp * CUSRFRFNp; // Realisations x repetitions x experiments x points
+		ProgressIndicator = 10
+		PLC29FRFRun = 1 // Start the test routine
+		PLC29State = 10;
+		send0,"Starting the test.\n";
+		sendall
+	}
+	break
+case 10:
+	if (PLC29FRFRun == 0) {
+		PLC29State = 11;
+		send0,"Test complete.\n";
+		sendall
+	} else {
+		if (CUSRFRFRefOnly == 1) { // Reference only moves
+			CurPoint = MP29LoopCount
+			Progress = (CurPoint / MP29RefOnlyLoops) * 100
+		} else { // FRF identification
+			// CUSRFRFReal -> Realisation
+			// CUSRFRFPeriod -> Repetition
+			// CUSRFRFPoint -> Point
+			CurPoint = (CUSRFRFReal * CUSRFRFExp * CUSRFRFPeriod) + CUSRFRFPoint
+			Progress = (CurPoint / TotalPoints) * 100			
+		}
+		if (Progress >= ProgressIndicator) {
+			ProgressIndicator = ProgressIndicator + 10
+			send0,"Test progress at %u%%\n",Progress
+			sendall
+		}
+	}
+	break;
+case 11:
+	PLC29RefStop = 1;
+	PLC29State = 0;
+	Motor[0].ServoCtrl = 0
+	enable plc 3; // Enable the startup PLC
+	disable plc 29;
+	break;
+}
+
+close

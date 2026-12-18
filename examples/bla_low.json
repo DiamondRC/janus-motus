@@ -1,0 +1,21 @@
+{
+  "name": "bla_low",
+  "rig": "rig.toml",
+  "out_dir": "runs",
+  "axes": [
+    "x"
+  ],
+  "multisine": {
+    "f_start": 5.0,
+    "f_end": 1200.0,
+    "lines_per_octave": 16,
+    "period": 1.0,
+    "amplitude_fraction": 0.45,
+    "periods": 5,
+    "settle_periods": 2,
+    "pre_emphasis_db_oct": 6.0,
+    "pre_emphasis_pivot": 300.0,
+    "phase_sets": 8,
+    "phase_seed": 0
+  }
+}

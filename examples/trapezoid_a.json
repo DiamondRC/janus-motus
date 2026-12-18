@@ -1,0 +1,27 @@
+{
+  "name": "trapezoid_a",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "out_dir": "runs",
+  "axes": [
+    "x"
+  ],
+  "window": [
+    1.5,
+    32.6667
+  ],
+  "trajectory": {
+    "shape": "moves",
+    "waypoints": [
+      0.0,
+      500000.0,
+      0.0,
+      -500000.0,
+      0.0
+    ],
+    "velocity": 75000.0,
+    "acceleration": 150000.0,
+    "dwell": 0.5,
+    "zero_pad": 2.0
+  }
+}

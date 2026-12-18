@@ -4,6 +4,7 @@ Excitation waveform design: grid placement, crest factor, safety guard.
 
 import numpy as np
 import pytest
+
 from janus_motus import excitation as ex
 
 
@@ -82,3 +83,61 @@ def test_to_pgen_table_rejects_out_of_range():
     )
     with pytest.raises(ValueError, match="32"):
         ex.to_pgen_table(huge)
+
+
+def test_pre_emphasis_is_flat_below_the_pivot():
+    freqs = np.array([5.0, 50.0, 100.0, 200.0, 400.0])
+    w = ex.pre_emphasis(freqs, 6.0, 100.0)
+
+    assert w[0] == w[1] == w[2]  # flat up to the pivot
+    assert abs(w[4] / w[3] - 10 ** (6.0 / 20.0)) < 1e-9  # 6 dB per octave above
+    assert w[-1] == 1.0
+
+
+def test_tapered_starts_and_ends_at_zero_without_a_step():
+    x = np.full(1000, 300.0)
+    out = ex.tapered(x, 100)
+
+    assert out[0] == 0.0 and out[-1] == 0.0
+    assert len(out) == 1001
+    assert float(np.max(np.abs(np.diff(out)))) < 300.0 * np.pi / 100  # a ramp
+    assert np.all(out[100:900] == 300.0)  # the middle untouched
+
+
+def test_periodic_record_lays_out_fade_periods_and_settled_ones():
+    period = np.cos(2 * np.pi * np.arange(100) / 100) * 50.0
+    out = ex.periodic_record(period, settle_periods=2, periods=3)
+
+    assert len(out) == 100 * (2 + 3 + 1) + 1
+    assert out[0] == 0.0 and out[-1] == 0.0
+    # The second settle period and the measured ones are whole, unfaded.
+    assert np.array_equal(out[100:500], np.tile(period, 4))
+    with pytest.raises(ValueError, match="settle period"):
+        ex.periodic_record(period, settle_periods=0, periods=3)
+
+
+def test_bands_on_the_octave_grid_share_their_overlap():
+    low = ex.octave_grid_lines(5.0, 1200.0, 16, 1.0)
+    mid = ex.octave_grid_lines(900.0, 5500.0, 16, 1.0)
+    shared = np.intersect1d(low, mid)
+
+    assert shared.size > 0
+    assert np.array_equal(shared, low[low >= 900.0])
+    assert np.array_equal(shared, mid[mid <= 1200.0])
+
+
+def test_a_double_density_grid_holds_every_line_of_the_single():
+    single = ex.octave_grid_lines(4800.0, 9500.0, 16, 1.0)
+    double = ex.octave_grid_lines(4800.0, 9500.0, 32, 1.0)
+
+    assert set(single) <= set(double)
+    assert len(double) >= 2 * len(single) - 1
+
+
+def test_the_octave_grid_is_anchored_at_one_hertz_and_snapped():
+    lines = ex.octave_grid_lines(1.0, 1024.0, 1, 1.0)
+
+    assert list(lines) == [2.0**k for k in range(11)]
+    fine = ex.octave_grid_lines(5.0, 40.0, 16, 1.0)  # finer than 1 Hz down here
+    assert np.all(np.diff(fine) >= 1.0)
+    assert np.all(fine == np.round(fine))

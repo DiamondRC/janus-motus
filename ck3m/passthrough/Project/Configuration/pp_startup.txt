@@ -1,0 +1,5 @@
+// janus: runs once after every project load (so at every boot).
+// Restores janus's ssh key (janus_boot.sh). Power PMAC's 'system' hands the
+// rest of the line to sh as is: no quotes (2026-12-07, a quoted command was
+// taken as one word).
+system sh /var/ftp/usrflash/Project/Configuration/janus_boot.sh

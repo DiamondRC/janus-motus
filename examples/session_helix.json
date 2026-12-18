@@ -1,0 +1,48 @@
+{
+  "name": "session_helix",
+  "rig": "rig.toml",
+  "ck3m": "ck3m.toml",
+  "out_dir": "runs",
+  "controllers": [
+    "nn",
+    "servo"
+  ],
+  "nn_controller": "v13t-band200",
+  "repeats": 5,
+  "noise_floor_s": 30,
+  "continue_on_trip": true,
+  "items": [
+    {
+      "name": "suite_3d",
+      "kind": "suite",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "controllers": [
+        "nn"
+      ],
+      "repeats": 1,
+      "suite": {
+        "rows": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "families": [
+          "helix"
+        ]
+      },
+      "guard": {
+        "max_error_um": 50.0,
+        "window_margin_um": 50.0
+      }
+    }
+  ]
+}

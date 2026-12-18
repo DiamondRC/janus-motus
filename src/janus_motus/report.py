@@ -46,6 +46,7 @@ def write_report(
     header_lines: list[str],
     sections: list[dict[str, Any]],
     out_dir: str,
+    name: str = "report.md",
 ) -> str:
     """
     Write report.
@@ -60,7 +61,7 @@ def write_report(
     for section in sections:
         lines.extend(_section_md(section))
 
-    path = os.path.join(out_dir, "report.md")
+    path = os.path.join(out_dir, name)
 
     with open(path, "w") as f:
         f.write("\n".join(lines))
